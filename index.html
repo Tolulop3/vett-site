@@ -29,7 +29,7 @@
   .search{display:flex;margin-top:30px;border:2px solid #141310;background:#fff;max-width:520px;box-shadow:6px 6px 0 rgba(20,19,16,.9)}
   .search input{flex:1;border:0;padding:15px 16px;font-size:16px;font-family:"IBM Plex Mono",monospace;text-transform:uppercase;outline:none;background:transparent;min-width:0}
   .search button{background:#141310;color:#FBF6E9;border:0;font-weight:800;font-family:"Archivo",sans-serif;padding:0 22px;cursor:pointer;font-size:14px;letter-spacing:.03em}
-  .hint{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#8A8271;margin-top:12px}
+  .hint{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#655D4F;margin-top:12px}
   .result{margin-top:18px;max-width:520px}
   .minicard{border:1.5px solid #141310;background:#fff;padding:16px 18px;box-shadow:5px 5px 0 rgba(20,19,16,.9);font-family:"Archivo",sans-serif;text-align:left}
   .minicard .row{display:flex;justify-content:space-between;align-items:baseline}
@@ -37,7 +37,7 @@
   .minicard .num{font-weight:900;font-size:40px}
   .minicard .vd{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
   .minicard .why{margin:10px 0 0;padding-left:17px;color:#3E3A31;font-family:"Newsreader",serif;font-size:15.5px;line-height:1.45}
-  .minicard .foot{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:#8A8271}
+  .minicard .foot{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:#655D4F}
   /* band strip (B, shrunk) */
   .bands{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid #141310;background:#fff;margin:44px 0 0;box-shadow:6px 6px 0 rgba(20,19,16,.9)}
   @media(max-width:760px){.bands{grid-template-columns:1fr}}
@@ -52,7 +52,7 @@
   .demo h2{font-size:30px;font-weight:700;margin:0 0 6px}
   .demo .sub{font-style:italic;color:#3E3A31;font-size:18px;margin:0 0 18px}
   .page{background:#fff;border:1px solid #E3DCC8;padding:26px 30px}
-  .page .src{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#8A8271;border-bottom:1px solid #EDE7D6;padding-bottom:9px;margin-bottom:12px}
+  .page .src{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#655D4F;border-bottom:1px solid #EDE7D6;padding-bottom:9px;margin-bottom:12px}
   .page p{font-size:19px;line-height:1.65;margin:0}
   .tk{font-family:"IBM Plex Mono",monospace;font-size:.9em;font-weight:600;border-bottom:2.5px solid #0E7C4A;cursor:pointer;padding:0 1px}
   .bloom{max-width:420px;margin:18px 0 4px auto}
@@ -69,7 +69,7 @@
   .cta{background:#141310;color:#FBF6E9;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.04em;padding:15px 26px;text-decoration:none;font-size:14.5px;text-transform:uppercase}
   .dry{font-style:italic;color:#6B6353;font-size:16.5px}
   .honest{margin:34px 0 0;font-size:17px;line-height:1.55;color:#3E3A31;max-width:40em}
-  footer{max-width:1020px;margin:56px auto 0;padding:22px 26px 40px;border-top:1px solid #E3DCC8;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#8A8271}
+  footer{max-width:1020px;margin:56px auto 0;padding:22px 26px 40px;border-top:1px solid #E3DCC8;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#655D4F}
   footer a{text-decoration:none}
 </style>
 </head>
@@ -96,7 +96,7 @@
 
     <div class="bands" aria-label="How to read a VETT score">
       <div class="band"><div class="rng" style="color:#0E7C4A">75–100</div><div class="nm" style="color:#0E7C4A">Investigate</div><p>Worth a closer look today.</p></div>
-      <div class="band"><div class="rng" style="color:#9A6A00">50–74</div><div class="nm" style="color:#9A6A00">Watch</div><p>On the list. Not on the desk.</p></div>
+      <div class="band"><div class="rng" style="color:#8F6400">50–74</div><div class="nm" style="color:#8F6400">Watch</div><p>On the list. Not on the desk.</p></div>
       <div class="band"><div class="rng" style="color:#B3372A">0–49</div><div class="nm" style="color:#B3372A">Pass</div><p>The data says keep walking.</p></div>
     </div>
   </section>
@@ -133,8 +133,8 @@
     NVDA:{n:82,v:"Investigate",c:"#0E7C4A",why:["Top-decile relative strength in the scored universe","Volume accumulating for three sessions","Trend intact above 50- and 200-day averages"]},
     PLTR:{n:88,v:"Investigate",c:"#0E7C4A",why:["Strongest momentum reading in this demo set","Breakout volume on up days","Extended — sized like it, not chased like it"]},
     AMD:{n:47,v:"Pass",c:"#B3372A",why:["Below its 50-day average after a three-week slide","Relative strength slipping vs. its sector","Volume rising on down days"]},
-    SHOP:{n:71,v:"Watch",c:"#9A6A00",why:["Uptrend intact, momentum mid-pack","Growth pillar strong, value pillar weak","No fresh trigger today — tracking"]},
-    TSLA:{n:58,v:"Watch",c:"#9A6A00",why:["Range-bound; no trend edge either way","Volume neutral","Sentiment loud, signal quiet"]},
+    SHOP:{n:71,v:"Watch",c:"#8F6400",why:["Uptrend intact, momentum mid-pack","Growth pillar strong, value pillar weak","No fresh trigger today — tracking"]},
+    TSLA:{n:58,v:"Watch",c:"#8F6400",why:["Range-bound; no trend edge either way","Volume neutral","Sentiment loud, signal quiet"]},
     GME:{n:31,v:"Pass",c:"#B3372A",why:["Momentum negative across all lookbacks","Volume spikes are distribution, not accumulation","Score has lived under 40 for six weeks"]},
     MSFT:{n:78,v:"Investigate",c:"#0E7C4A",why:["Steady uptrend, low volatility","Safety pillar near the top of the universe","Earnings drift positive"]},
     AAPL:{n:76,v:"Investigate",c:"#0E7C4A",why:["Reclaimed its 50-day average this week","Dividend + buyback support the safety score","Momentum building, not extended"]}
@@ -155,7 +155,7 @@
 
   var CDATA = {
     NVDA:{n:82,v:"Investigate",c:"#0E7C4A",why:["Top-decile relative strength","Trend intact — above 50- & 200-day"]},
-    SHOP:{n:71,v:"Watch",c:"#9A6A00",why:["Uptrend intact, momentum mid-pack","No fresh trigger today"]},
+    SHOP:{n:71,v:"Watch",c:"#8F6400",why:["Uptrend intact, momentum mid-pack","No fresh trigger today"]},
     AMD:{n:47,v:"Pass",c:"#B3372A",why:["Below its 50-day average","Volume rising on down days"]}
   };
   function bloom(sym){
