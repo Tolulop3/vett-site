@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tolulop3.github.io/vett-site/sitemap.xml
+Sitemap: https://tolulop3.github.io/vett-site/sitemap_tickers.xml

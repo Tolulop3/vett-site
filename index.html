@@ -2,9 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="theme-color" content="#0a0f1e" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VETT — Stock Score Hover</title>
-  <meta name="description" id="metaDesc" content="See a quantitative score for any stock ticker, instantly. Hover over any ticker on any page. Powered by a daily-run engine." />
+  <title>Vett — Stock Score Hover</title>
+  <meta name="description" id="metaDesc" content="See a score for any stock ticker, instantly. Hover over any ticker on any page. From an engine that runs daily." />
+  <link rel="icon" type="image/svg+xml" href="assets/vett_favicon.svg" />
+  <link rel="preconnect" href="https://tolulop3.github.io" />
+  <link rel="canonical" href="https://tolulop3.github.io/vett-site/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vett" />
+  <meta property="og:title" content="Vett — Stock Score Hover" />
+  <meta property="og:description" content="A free 0-100 score beside stock tickers, on the pages where you already read about stocks. Daily, dated, graded in public. No account, no data collected." />
+  <meta property="og:url" content="https://tolulop3.github.io/vett-site/" />
+  <meta property="og:image" content="https://tolulop3.github.io/vett-site/assets/vett_og_2026-12-16.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vett — Stock Score Hover" />
+  <meta name="twitter:description" content="A free 0-100 score beside stock tickers. Daily, dated, graded in public — losers included." />
+  <meta name="twitter:image" content="https://tolulop3.github.io/vett-site/assets/vett_og_2026-12-16.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vett — Stock Score Hover","applicationCategory":"FinanceApplication","operatingSystem":"Chrome","url":"https://tolulop3.github.io/vett-site/","description":"Free Chrome extension that puts a daily 0-100 score beside stock tickers (US + TSX). Scores are dated, the method is published, and every score is graded in public afterwards. No buy, sell or hold calls.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","availability":"https://schema.org/PreOrder"},{"@type":"Offer","name":"Vett Pro","priceSpecification":{"@type":"UnitPriceSpecification","price":"8-12","priceCurrency":"USD","unitText":"month"},"availability":"https://schema.org/PreOrder"}]}
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -531,6 +550,17 @@
     .ext-note { color: var(--muted); font-size: 12px; margin-top: 12px; }
     .ext-shot img { width: 100%; display: block; border-radius: 10px; border: 1px solid #2b3a55; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
     @media (max-width: 760px) { .ext-band { grid-template-columns: 1fr; } }
+
+    /* ── Canonical fact block (AEO A-1) ── */
+    .fact-block { max-width: 720px; margin: 56px auto 0; padding: 32px 36px; background: var(--surface); border: 1px solid #2b3a55; border-radius: 14px; }
+    .fact-kicker { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7dd3fc; margin-bottom: 16px; }
+    .fact-block p { color: #cbd5e1; font-size: 15.5px; line-height: 1.65; margin-bottom: 14px; }
+    .fact-block p:last-child { margin-bottom: 0; }
+    .fact-block a { color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; }
+
+    .try-chip { background: #1e293b; color: #7dd3fc; border: 1px solid #2b3a55; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .try-chip:hover { background: #273549; }
+    .cta-note { color: var(--muted); font-size: 13px; margin-top: 14px; }
     /* ── STYLE PASS v3 (Dec 7 ruling): colour & craft from the IG design
        references under Design Standard v2 — his navy, his layout, refined.
        Named effects used where the page earns them: venom-sheen buttons,
@@ -591,15 +621,114 @@
     .lookup-input:focus { box-shadow: 0 0 0 3px rgba(59,130,246,0.22), inset 0 1px 0 rgba(255,255,255,0.04); }
     .disclaimer { background: linear-gradient(180deg, #0d1626, #0c1422); }
     nav { box-shadow: 0 1px 0 rgba(59,130,246,0.05), 0 10px 30px rgba(0,0,0,0.25); }
+
+    /* ── FRONT DOOR: per-ticker lookup page (Dec 10 adoption) ── */
+    .ticker-page { display: none; max-width: 880px; margin: 0 auto; padding: 28px 24px 8px; }
+    body.on-ticker .ticker-page { display: block; }
+    body.on-ticker .hero, body.on-ticker .onboard-wrap, body.on-ticker .lookup-wrap, body.on-ticker .waitlist-wrap, body.on-ticker .demo-wrap,
+    body.on-ticker .ext-band, body.on-ticker .fact-block, body.on-ticker .stats,
+    body.on-ticker .section, body.on-ticker .compare, body.on-ticker .disclaimer { display: none; }
+    .tp-back { color: #7dd3fc; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-block; padding: 10px 0; }
+    .tp-sym { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; color: #e2e8f0; }
+    .tp-sub { color: #64748b; font-size: 14px; margin-top: 4px; }
+    .tp-answer { display: flex; gap: 36px; align-items: flex-end; margin: 26px 0 6px; flex-wrap: wrap; }
+    .tp-score { font-size: 76px; font-weight: 800; line-height: 0.95; color: #e2e8f0; }
+    .tp-score small { font-size: 22px; color: #64748b; font-weight: 600; }
+    .tp-band { font-size: 20px; font-weight: 700; margin-top: 8px; }
+    .tp-price { font-size: 34px; font-weight: 700; color: #e2e8f0; }
+    .tp-plabel { color: #64748b; font-size: 13px; margin-top: 6px; }
+    .tp-bar { height: 8px; border-radius: 4px; background: #1e293b; margin: 20px 0 8px; overflow: hidden; }
+    .tp-bar i { display: block; height: 100%; border-radius: 4px; }
+    .tp-regime { color: #94a3b8; font-size: 14px; }
+    .tp-sec { border-top: 1px solid #1e293b; padding: 26px 0 6px; margin-top: 26px; }
+    .tp-sec h3 { color: #e2e8f0; font-size: 19px; font-weight: 700; }
+    .tp-sec h3 span { color: #3b82f6; margin-right: 10px; }
+    .tp-note { color: #94a3b8; font-size: 14.5px; line-height: 1.6; margin-top: 10px; max-width: 640px; }
+    .tp-peer { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #16213a; cursor: pointer; min-height: 54px; }
+    .tp-peer .a { font-weight: 700; color: #e2e8f0; }
+    .tp-peer .b { color: #64748b; font-size: 13px; }
+    .tp-chip { font-weight: 800; font-size: 18px; }
+    .tp-ext { margin: 34px 0 10px; padding: 22px; border: 1px solid #2b3a55; border-radius: 14px;
+      background: linear-gradient(180deg, rgba(59,130,246,0.10), rgba(59,130,246,0.03)); }
+    .tp-ext .a { font-weight: 700; color: #e2e8f0; font-size: 17px; }
+    .tp-ext .b { color: #94a3b8; font-size: 14px; margin-top: 5px; line-height: 1.55; }
+    .open-page { display: inline-block; margin-top: 12px; color: #7dd3fc; font-weight: 700; font-size: 14px; cursor: pointer; }
+
+    /* 8/10 gate: waitlist form + mobile lookup prominence (Design, Dec 14) */
+    .waitlist-wrap { max-width: 640px; margin: 40px auto 0; padding: 0 5vw; }
+    .waitlist { text-align: left; border: 1px solid #2b3a55; border-radius: 16px; padding: 22px;
+      background: linear-gradient(180deg, rgba(59,130,246,0.10), rgba(59,130,246,0.03)); }
+    .waitlist .wl-label { color: #e2e8f0; font-weight: 700; font-size: 15px; }
+    .waitlist .wl-sub { color: #94a3b8; font-size: 13.5px; margin: 4px 0 12px; line-height: 1.5; }
+    .wl-row { display: flex; gap: 10px; }
+    .wl-input { flex: 1; min-height: 52px; border-radius: 12px; border: 1px solid #2b3a55; background: #0f172a;
+      color: #e2e8f0; padding: 0 16px; font-size: 16px; }
+    .wl-input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.22); }
+    .wl-btn { min-height: 52px; padding: 0 22px; border: 0; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(180deg,#4a8df8,#2563eb); color: #fff; font-weight: 700; font-size: 15px; }
+    .wl-done { color: #7dd3fc; font-size: 14px; margin-top: 10px; display: none; }
+
+    /* IKEA onboarding (Dec 16): pick 3, name the list,
+       no account. Same panel/input/chip system as waitlist+lookup;
+       Design pass reviews the look. */
+    .onboard-wrap { max-width: 640px; margin: 40px auto 0; padding: 0 5vw; }
+    .onboard { text-align: left; border: 1px solid #2b3a55; border-radius: 16px; padding: 22px;
+      background: linear-gradient(180deg, rgba(59,130,246,0.10), rgba(59,130,246,0.03)); }
+    .onboard .ob-label { color: #e2e8f0; font-weight: 700; font-size: 15px; }
+    .onboard .ob-sub { color: #94a3b8; font-size: 13.5px; margin: 4px 0 12px; line-height: 1.5; }
+    .ob-row { display: flex; gap: 10px; position: relative; }
+    .ob-input { flex: 1; min-height: 52px; border-radius: 12px; border: 1px solid #2b3a55; background: #0f172a;
+      color: #e2e8f0; padding: 0 16px; font-size: 16px; text-transform: uppercase; min-width: 0; font-family: inherit; }
+    .ob-input.plain { text-transform: none; }
+    .ob-input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.22); }
+    .ob-suggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20;
+      background: #0f172a; border: 1px solid #2b3a55; border-radius: 12px; overflow: hidden; display: none; }
+    .ob-suggest button { display: flex; justify-content: space-between; width: 100%; text-align: left;
+      background: none; border: 0; border-bottom: 1px solid #16213a; color: #e2e8f0;
+      padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; min-height: 48px; }
+    .ob-suggest button:last-child { border-bottom: 0; }
+    .ob-suggest button:hover { background: #16213a; }
+    .ob-suggest .b { color: #64748b; font-size: 12.5px; font-weight: 500; }
+    .ob-picked { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .ob-picked:empty { margin-top: 0; }
+    .ob-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+    .ob-skip { color: #94a3b8; font-size: 13.5px; font-weight: 600; cursor: pointer; background: none; border: 0; font-family: inherit; padding: 8px 0; }
+    .ob-skip:hover { color: #e2e8f0; }
+    .ob-progress { color: #64748b; font-size: 12.5px; margin-top: 10px; }
+    .ob-list-row { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid #16213a; min-height: 54px; }
+    .ob-list-row .a { font-weight: 700; color: #e2e8f0; }
+    .ob-list-row .b { color: #64748b; font-size: 13px; line-height: 1.45; }
+    .ob-score { font-weight: 800; font-size: 20px; text-align: right; white-space: nowrap; }
+    .ob-score .band { display: block; font-size: 12px; font-weight: 700; }
+    .ob-reentry { text-align: center; }
+    .ob-reentry button { color: #7dd3fc; font-size: 14px; font-weight: 600; cursor: pointer;
+      background: none; border: 0; font-family: inherit; padding: 10px; }
+    .wl-btn:disabled { opacity: 0.3; cursor: not-allowed; filter: grayscale(0.6); }
+    @media (max-width: 760px) {
+      main { display: flex; flex-direction: column; }
+      .hero { order: -3; }
+      .onboard-wrap { order: -2; width: 100%; min-width: 0; margin-top: 8px; }
+      .lookup-wrap { order: -1; width: 100%; min-width: 0; }
+      .onboard { padding: 18px; }
+      .ob-input { min-width: 0; }
+      .ob-row .wl-btn { width: auto; }   /* waitlist full-width rule must not squeeze the picker input */
+      .lookup-input, .wl-input { min-width: 0; }
+      .lookup-input { min-height: 56px; font-size: 17px; }
+      .lookup-btn { min-height: 56px; }
+      .nav-cta { display: none; }
+      .wl-row { flex-direction: column; }
+      .wl-btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
 
   <nav>
     <div class="nav-logo">V<em>E</em>TT</div>
-    <a class="nav-cta" href="#demo">
+    <a class="nav-cta" href="#waitlistForm">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-      See it working
+      Join the waitlist
     </a>
   </nav>
 
@@ -608,32 +737,53 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-eyebrow">Chrome Extension · Free</div>
-      <h1>See a <span>quantitative score</span> for any stock. Instantly.</h1>
+      <h1>See a <span>score</span> for any stock. Instantly.</h1>
       <p class="hero-sub">
-        Hover over any ticker on any page and VETT surfaces a live score,
-        market regime, and signal context — powered by a daily-run engine<span id="heroClaim"></span>.
+        Hover over any ticker on any page and Vett shows its score for today,
+        what the market is doing, and the reason behind the number — from an engine that runs daily<span id="heroClaim"></span>.
       </p>
       <div class="hero-actions">
-        <a class="btn-primary" href="#demo">
+        <a class="btn-primary" href="#waitlistForm">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          See it working
+          Join the waitlist
         </a>
         <a class="btn-secondary" href="#how-it-works">How it works</a>
       </div>
-      <div class="ext-note">Chrome Web Store listing on its way. The score lookup below is live today.</div>
+      <div class="cta-note">Chrome Web Store listing on its way — <a href="#demo" style="color:#7dd3fc">see it working below</a>.</div>
     </section>
 
+
+    <!-- IKEA ONBOARDING (Dec 16 order): pick 3 tickers, name the list,
+         no account, saved on this device. Skip always visible. -->
+    <div class="onboard-wrap" id="onboardWrap">
+      <div class="onboard" id="onboardPanel"></div>
+    </div>
 
     <!-- LOOKUP (v2 graft) -->
     <div class="lookup-wrap">
       <div class="demo-label">Look up a ticker</div>
       <div class="lookup-box">
-        <input class="lookup-input" id="lookupInput" placeholder="TYPE A TICKER — BAM.TO" maxlength="10" aria-label="Ticker symbol">
+        <input class="lookup-input" id="lookupInput" placeholder="Look up any ticker — BAM.TO" maxlength="10" aria-label="Ticker symbol">
         <button class="lookup-btn" id="lookupBtn">Score it</button>
       </div>
-      <div class="lookup-hint" id="lookupHint">Scores come from today's published brief.</div>
+      <div class="lookup-hint" id="lookupHint">Scores come from the latest published set, dated on the page.</div>
       <div class="lookup-result" id="lookupResult"></div>
     </div>
+
+    <div class="waitlist-wrap">
+      <form class="waitlist" id="waitlistForm">
+        <div class="wl-label">Be there when the listing lands</div>
+        <div class="wl-sub">One email when Vett is live on the Chrome Web Store. Nothing else, ever.</div>
+        <div class="wl-row">
+          <input class="wl-input" id="wlEmail" type="email" required placeholder="you@example.com" aria-label="Email address">
+          <button class="wl-btn" type="submit">Join the waitlist</button>
+        </div>
+        <div class="wl-done" id="wlDone">Your mail app should open with the message ready. Hit send and you're on the list.<br>Nothing opened? Email john8ade@gmail.com with the subject &quot;Vett waitlist.&quot;</div>
+      </form>
+    </div>
+
+    <!-- FRONT DOOR: per-ticker page -->
+    <section class="ticker-page" id="tickerPage"></section>
 
     <!-- DEMO -->
     <div class="demo-wrap" id="demo">
@@ -646,7 +796,7 @@
           <div class="demo-url" id="demoUrl">finance.yahoo.com/quote/NVDA</div>
         </div>
         <div class="demo-content">
-          <div class="demo-prompt">Hover a ticker in the news — its score pops up.</div>
+          <div class="demo-prompt">Hover a ticker — its score pops up.</div>
           <div class="demo-text">
             <p style="margin-bottom:12px;color:#94a3b8;" id="demoPara">
               Analysts remain bullish on <span class="demo-ticker" data-t="NVDA">$NVDA</span> heading into earnings,
@@ -675,7 +825,7 @@
             <div class="demo-signal" id="vcSignal">Momentum + volume confirm trend</div>
             <div class="demo-regime">Market: <strong id="vcRegime">BULL</strong></div>
             <div class="demo-popup-footer">
-              <a href="#">Powered by VETT</a> · Not financial advice
+              Powered by Vett · Not financial advice
             </div>
           </div>
         </div>
@@ -687,19 +837,31 @@
     <section class="ext-band">
       <div class="ext-copy">
         <div class="ext-kicker">The extension</div>
-        <h2 class="ext-title">VETT, on every page you read.</h2>
+        <h2 class="ext-title">Vett, on every page you read.</h2>
         <p class="ext-body">The free Chrome extension scores any ticker on any financial page — hover a name, see its score, right there. No tab-switching. No spreadsheet.</p>
-        <a class="btn-primary ext-cta" href="#demo">See it working</a>
-        <div class="ext-note">Chrome Web Store listing on its way.</div>
+        <a class="btn-primary ext-cta" href="#waitlistForm">Join the waitlist</a>
+        <div class="ext-note">Chrome Web Store listing on its way — one email at launch, nothing else.</div>
       </div>
-      <div class="ext-shot"><img src="build/package/screenshot_1_hover_tgt_1280x800.png" alt="The VETT extension showing a live score card over a financial page"></div>
+      <div class="ext-shot"><img src="assets/vett-hover-card.jpg" width="1120" height="700" loading="lazy" decoding="async" alt="The Vett extension showing a score card over a financial page"></div>
+    </section>
+
+
+    <!-- CANONICAL FACT BLOCK (AEO Item A-1 — Copy Desk polished, Dec 7) -->
+    <section class="fact-block" aria-label="The facts about Vett">
+      <div class="fact-kicker">The facts, in plain words</div>
+      <p>Vett is a Chrome extension. It puts a free score, from 0 to 100, beside stock tickers — on the pages where you already read about stocks.</p>
+      <p>Vett is not an iOS app. It is not veterinary software. It is not a shopping tool. It makes no buy, sell or hold calls: it shows a score, and what the score is made of.</p>
+      <p>Vett Pro costs $8–12 a month, billed monthly. You can cancel anytime. No annual plan exists.</p>
+      
+      <p>The method is published, in plain words: <a href="https://tolulop3.github.io/investos/">the method</a>.</p>
+      <p>Every score Vett gives is logged, and graded in public afterwards — losers included: <a href="https://tolulop3.github.io/investos/latest_brief.json">the record</a>.</p>
     </section>
 
     <!-- STATS -->
     <div class="stats">
       <div class="stat">
-        <div class="stat-num" id="claimStat">—</div>
-        <div class="stat-label">Picks held to their full term and graded</div>
+        <div class="stat-num" id="claimStat" style="font-size:19px;line-height:1.3">Loading the record…</div>
+        <div class="stat-label">Picks held to their full term, then graded<br><span style="font-size:12px">Each pick counts only after its full holding period ends. <span id="briefDate">Updated daily from the public record.</span></span></div>
       </div>
       <div class="stat">
         <div class="stat-num">Daily</div>
@@ -718,7 +880,7 @@
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
-            <h3>Install the extension, once it lands</h3>
+            <h3>Install the extension</h3>
             <p>One click from the Chrome Web Store, once the listing is live. No account needed, and no data collected from you.</p>
           </div>
         </div>
@@ -726,7 +888,7 @@
           <div class="step-num">2</div>
           <div class="step-body">
             <h3>Browse any financial page</h3>
-            <p>VETT detects tickers on Yahoo Finance, Google Finance, Reddit, X/Twitter, and dozens of other sites automatically.</p>
+            <p>Vett detects tickers on Yahoo Finance, Google Finance, Reddit, X/Twitter, and dozens of other sites automatically.</p>
           </div>
         </div>
         <div class="step">
@@ -740,7 +902,7 @@
           <div class="step-num">4</div>
           <div class="step-body">
             <h3>Scores refresh daily</h3>
-            <p>The underlying engine runs daily and VETT pulls the latest brief automatically — you always see today's data, not yesterday's.</p>
+            <p>The underlying engine runs daily and Vett pulls the latest brief automatically — you always see today's data, not yesterday's.</p>
           </div>
         </div>
       </div>
@@ -748,10 +910,10 @@
 
     <!-- WORKFLOW COMPARISON -->
     <section class="compare">
-      <h2 class="section-title">The old way, vs. VETT</h2>
+      <h2 class="section-title">The old way, vs. Vett</h2>
       <div class="compare-grid">
         <div class="compare-col old">
-          <div class="compare-label">Without VETT</div>
+          <div class="compare-label">Without Vett</div>
           <ul class="compare-steps">
             <li>See a ticker mentioned in an article</li>
             <li>Open a new tab</li>
@@ -762,7 +924,7 @@
           </ul>
         </div>
         <div class="compare-col vett">
-          <div class="compare-label">With VETT</div>
+          <div class="compare-label">With Vett</div>
           <ul class="compare-steps">
             <li>See a ticker mentioned in an article</li>
             <li>Hover it</li>
@@ -774,14 +936,15 @@
 
     <!-- DISCLAIMER -->
     <div class="disclaimer">
-      <strong>Not financial advice.</strong> VETT and the scores it displays are for educational and informational purposes only. Nothing here constitutes a recommendation to buy, sell, or hold any security. Past performance of the underlying engine does not guarantee future results. Always do your own research and consult a qualified financial advisor before making investment decisions.
+      <strong>Not financial advice.</strong> Vett and the scores it displays are for educational and informational purposes only. Nothing here constitutes a recommendation to buy, sell, or hold any security. Past performance of the underlying engine does not guarantee future results. Always do your own research and consult a qualified financial advisor before making investment decisions.
     </div>
 
   </main>
 
   <footer>
     <div class="footer-logo">V<em>E</em>TT</div>
-    <p style="margin-top:6px;">Educational only · Not financial advice · &copy; 2025 VETT</p>
+    <p style="margin-top:6px;"><a href="methodology/">Methodology</a> · <a href="privacy/">Privacy</a> · <a href="terms/">Terms</a> · <a href="https://tolulop3.github.io/investos/latest_brief.json">The record</a></p>
+    <p style="margin-top:6px;">Educational only · Not financial advice · &copy; 2026 Vett</p>
   </footer>
 
 
@@ -791,6 +954,8 @@
        fetch the public brief live; when it is unreachable, fall back
        to the embedded sample data AND label the card SAMPLE.
        BRIEF_URL: the InvestOS lane wires the public brief URL here. */
+    var SECTOR_PLAIN = {"TECH":"Technology","TECH_CA":"Technology (Canada)","TECH_INTERNET":"Technology — Internet","TECH_SOFTWARE":"Technology — Software","TECH_SEMIS":"Technology — Semiconductors","TECH_IT":"Technology — IT services","DEFENSE":"Defense","HEALTHCARE":"Healthcare","FINANCIALS":"Financials","UTILITIES":"Utilities","INFRA":"Infrastructure","INDUSTRIALS":"Industrials","ENERGY":"Energy","CANADIAN_ENERGY":"Energy (Canada)","OIL_PRODUCERS":"Oil producers","CONSUMER":"Consumer","TELECOM":"Telecom","REIT":"Real estate (REITs)","AUTO":"Autos","MATERIALS":"Materials","BANKS":"Banks","CANADIAN_BANKS":"Banks (Canada)","FINTECH":"Fintech","CYBERSECURITY":"Cybersecurity","BIOTECH":"Biotech","GOLD":"Gold","ETF_INTL":"International ETFs","ETF_CA":"Canadian ETFs","ETF_SECTOR":"Sector ETFs","ETF_US":"US ETFs","TSX_BROAD":"Broad-market ETFs (TSX)"};
+    function plainSector(x){ return SECTOR_PLAIN[x] || x || ""; }
     var BRIEF_URL = "https://tolulop3.github.io/investos/latest_brief.json";
     var SAMPLE = {
       NVDA: { score: 82, band: "Investigate", signal: "Momentum + volume confirm trend", regime: "BULL" },
@@ -820,6 +985,88 @@
       return idx;
     }
 
+
+    /* ── UNIVERSE LAYER (Dec 7 ruling): the not-covered card SHOWS something.
+       Lookup reads universe_na.json first (the lane publishes it beside the
+       brief): scored names resolve with their public score; unscored names
+       show live price + the plain reason; a string matching nothing gets
+       closest-match suggestions. Universe unreachable → the brief behaviour
+       below runs exactly as before. No score is ever invented. */
+    var UNIVERSE_URL = "https://tolulop3.github.io/investos/universe_na.json";
+    var USCORED = {};    /* ticker -> {score, band} from the universe file */
+    var UUNSCORED = {};  /* ticker -> {price, priceDate, reason} */
+    var UNIVERSE = false;
+    var UNIVERSE_DATE = "";
+    function plainReason(code, detail){
+      var d = "";
+      if(detail){
+        var parts = String(detail).split("·").map(function(s){ return s.replace(/^\s*(FHSA|TFSA|RRSP)\s*:\s*/i, "").trim(); }).filter(Boolean);
+        d = parts.filter(function(v, i){ return parts.indexOf(v) === i; }).join(" · ")
+                 .replace(/\([A-Z][A-Z_]*\)\s*:?\s*/g, "");   /* internal regime codes never face the public */
+        if(/FHSA|TFSA|RRSP/.test(d)) d = "";   /* account-internal shorthand never faces the public */
+      }
+      if(code === "below_score_floor") return "Below the score floor today" + (d ? " — " + d : "");
+      if(code === "sector_cap") return "Held back by today's sector cap" + (d ? " — " + d : "");
+      if(code === "filtered_out") return "Filtered out today" + (d ? " — " + d : "");
+      if(code === "no_price_data") return "No price data today";
+      return d || "Not scored today";
+    }
+    function buildUniverse(u){
+      (u.names || []).forEach(function(n){
+        if(!n || !n.ticker) return;
+        var t = String(n.ticker).toUpperCase();
+        if(t.slice(-3) === ".LG") return;   /* Vett is North America only */
+        if(n.scored_today && typeof n.score_public === "number"){
+          USCORED[t] = { score: Math.round(n.score_public), band: n.band || bandFor(n.score_public), sector: n.sector || "", market: n.market || "", price: (typeof n.price === "number") ? n.price : null, priceDate: n.price_date || "" };
+        } else {
+          UUNSCORED[t] = { price: (typeof n.price === "number") ? n.price : null,
+                           priceDate: n.price_date || "", sector: n.sector || "", market: n.market || "",
+                           reason: plainReason(n.reason_code, n.reason_detail) };
+        }
+      });
+    }
+    function effScored(sym){ return USCORED[sym] || INDEX[sym] || null; }
+    function effSyms(){
+      var seen = {}, out = [];
+      Object.keys(USCORED).concat(Object.keys(INDEX)).forEach(function(t){ if(!seen[t]){ seen[t] = 1; out.push(t); } });
+      return out;
+    }
+    function loadUniverse(){
+      var ctl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 4000) : null;
+      fetch(UNIVERSE_URL, ctl ? { signal: ctl.signal } : {})
+        .then(function(r){ if(!r.ok) throw new Error("universe"); return r.json(); })
+        .then(function(u){
+          if(timer) clearTimeout(timer);
+          buildUniverse(u); UNIVERSE = true; UNIVERSE_DATE = String(u.generated_at || "").slice(0, 10);
+          if(!renderHeadlines()) pickDemoTickers();
+          showCard(lastTicker || "NVDA", lastEl); routeFrontDoor(); renderOnboard();
+        })
+        .catch(function(){ DATA_FAILED = true; renderOnboard(); /* universe unreachable → brief behaviour, unchanged */ });
+    }
+    function lev(a, b){
+      var m = [];
+      for(var i = 0; i <= b.length; i++) m[i] = [i];
+      for(var j = 0; j <= a.length; j++) m[0][j] = j;
+      for(i = 1; i <= b.length; i++) for(j = 1; j <= a.length; j++)
+        m[i][j] = Math.min(m[i-1][j] + 1, m[i][j-1] + 1, m[i-1][j-1] + (b.charAt(i-1) === a.charAt(j-1) ? 0 : 1));
+      return m[b.length][a.length];
+    }
+    function closestMatch(q){
+      var pool = effSyms().concat(Object.keys(UUNSCORED)), best = null, bd = 99;
+      pool.forEach(function(t){
+        var d = lev(q, t);
+        if(t.indexOf(q) === 0 || q.indexOf(t) === 0) d = Math.min(d, 1);
+        if(d < bd){ bd = d; best = t; }
+      });
+      return (best && bd <= 2) ? best : null;
+    }
+    function tryNames(){
+      var syms = effSyms();
+      var inv = syms.filter(function(s){ var e = effScored(s); return e && (e.band === "Investigate" || e.score >= 75); });
+      return (inv.length ? inv : syms).slice(0, 3);
+    }
+
     function applyClaim(j){
       /* Dec 7 ruling: the number is the TRUE-HORIZON resolved count —
          picks held to their full holding period and graded. Aggregate
@@ -839,13 +1086,18 @@
           n = wr.headline.true_horizon_n;
         }
       }
-      if(typeof n !== "number") return;   /* no number is ever rendered without the brief */
-      document.getElementById("claimStat").textContent = fmt(n);
+      if(typeof n !== "number"){ claimUnavailable(); return; }   /* no number is ever rendered without the brief */
+      var cs=document.getElementById("claimStat"); cs.textContent = fmt(n); cs.style.fontSize=""; cs.style.lineHeight="";
+      var bd = document.getElementById("briefDate"); if(bd && j.date) bd.textContent = "Brief dated " + j.date + ".";
       document.getElementById("heroClaim").textContent = " with " + fmt(n) + " picks held to their full term and graded";
       var md = document.getElementById("metaDesc");
-      if(md) md.setAttribute("content", "See a quantitative score for any stock ticker, instantly. Hover over any ticker on any page. Powered by a daily-run engine with " + fmt(n) + " picks held to their full term and graded.");
+      if(md) md.setAttribute("content", "See a score for any stock ticker, instantly. Hover over any ticker on any page. From an engine that runs daily, with " + fmt(n) + " picks held to their full term and graded.");
     }
 
+    function claimUnavailable(){
+      var el = document.getElementById("claimStat");
+      if(el && el.textContent !== "" && !/^[0-9]/.test(el.textContent)){ el.textContent = "Live record unavailable"; el.style.fontSize = "19px"; el.style.lineHeight = "1.3"; }
+    }
     function loadBrief(){
       var ctl = ("AbortController" in window) ? new AbortController() : null;
       var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 4000) : null;
@@ -855,9 +1107,9 @@
           if(timer) clearTimeout(timer);
           BRIEF = j; INDEX = buildIndex(j); applyClaim(j);
           if(!renderHeadlines()) pickDemoTickers();
-          showCard(lastTicker || "NVDA", lastEl);
+          showCard(lastTicker || "NVDA", lastEl); routeFrontDoor(); renderOnboard();
         })
-        .catch(function(){ /* unreachable → sample stays, cards stay labelled */ });
+        .catch(function(){ DATA_FAILED = true; renderOnboard(); claimUnavailable(); /* unreachable → sample stays, cards stay labelled */ });
     }
 
 
@@ -868,7 +1120,7 @@
     function escHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
     function tickerHits(title){
       var hits = [];
-      Object.keys(INDEX).forEach(function(t){
+      effSyms().forEach(function(t){
         var pat = "(^|[^A-Za-z0-9.])\\$?" + t.replace(/\./g,"\\.") + "([^A-Za-z0-9.]|$)";
         if(new RegExp(pat).test(title)) hits.push(t);
       });
@@ -915,29 +1167,31 @@
       });
     }
     function pickDemoTickers(){
-      var syms = Object.keys(INDEX);
+      var syms = effSyms();
       if(!syms.length) return;
       function isUS(s){ return s.indexOf(".TO") === -1; }
       function firstWhere(list, ok){ for(var k = 0; k < list.length; k++){ if(ok(list[k])) return list[k]; } return null; }
-      var invC = syms.filter(function(s){ return INDEX[s].score >= 75; });
-      var passC = syms.filter(function(s){ return INDEX[s].score < 50; });
-      var inv = firstWhere(invC, function(s){ return !INDEX[s].etf && isUS(s); })
-             || firstWhere(invC, function(s){ return !INDEX[s].etf; })
+      function sc(s){ var e = effScored(s); return e ? e.score : 0; }
+      function etf(s){ var e = INDEX[s]; return !!(e && e.etf); }
+      var invC = syms.filter(function(s){ return sc(s) >= 75; });
+      var passC = syms.filter(function(s){ return sc(s) < 50; });
+      var inv = firstWhere(invC, function(s){ return !etf(s) && isUS(s); })
+             || firstWhere(invC, function(s){ return !etf(s); })
              || firstWhere(invC, function(s){ return true; });
       var pass = null;
       if(inv){
         var otherUS = !isUS(inv);
-        pass = firstWhere(passC, function(s){ return !INDEX[s].etf && isUS(s) === otherUS && s !== inv; })
-            || firstWhere(passC, function(s){ return !INDEX[s].etf && s !== inv; })
+        pass = firstWhere(passC, function(s){ return !etf(s) && isUS(s) === otherUS && s !== inv; })
+            || firstWhere(passC, function(s){ return !etf(s) && s !== inv; })
             || firstWhere(passC, function(s){ return s !== inv; });
       }
       if(!inv) inv = syms[0];
       if(!pass){ pass = (syms[syms.length - 1] === inv && syms.length > 1) ? syms[0] : syms[syms.length - 1]; }
       var para = document.getElementById("demoPara");
       if(para){
-        para.innerHTML = 'Analysts remain bullish on <span class="demo-ticker" data-t="' + inv + '">$' + inv + '</span> heading into earnings, ' +
-          'citing strength across the board. Meanwhile <span class="demo-ticker" data-t="' + pass + '">$' + pass + '</span> trades ' +
-          'near support after a three-week pullback.';
+        para.innerHTML = '<span class="demo-ticker" data-t="' + inv + '">$' + inv + '</span> and ' +
+          '<span class="demo-ticker" data-t="' + pass + '">$' + pass + '</span> are both in the latest published scores. ' +
+          'Hover either name and its score pops up, right where you are reading.';
         wireTickers();
       }
       var url = document.getElementById("demoUrl");
@@ -945,17 +1199,22 @@
       lastTicker = inv; lastEl = null;
       card.style.left = ""; card.style.top = ""; card.style.right = "";
       var hint = document.getElementById("lookupHint");
-      if(hint) hint.textContent = "Scores come from today's published brief — try " + syms.slice(0, 4).join(" · ");
+      if(hint) hint.textContent = "Scores from the latest published set" + (UNIVERSE_DATE ? " · " + UNIVERSE_DATE : "") + " — try " + syms.slice(0, 4).join(" · ");
       var inp = document.getElementById("lookupInput");
-      if(inp) inp.placeholder = "TYPE A TICKER — " + syms[0];
+      if(inp) inp.placeholder = "Look up any ticker — " + syms[0];
     }
 
     function resolveTicker(sym){
+      var regime = (BRIEF && BRIEF.market_regime && BRIEF.market_regime.regime) || "";
+      var u = USCORED[sym];
+      if(u) return { score: u.score, band: u.band, signal: "In the latest published scores" + (UNIVERSE_DATE ? " · " + UNIVERSE_DATE : ""), regime: regime, live: true };
       if(BRIEF){
         var hit = INDEX[sym];
-        if(hit) return { score: hit.score, band: bandFor(hit.score), signal: "In " + hit.source + " — scored by the daily engine", regime: (BRIEF.market_regime && BRIEF.market_regime.regime) || "", live: true };
-        return { notInBrief: true, regime: (BRIEF.market_regime && BRIEF.market_regime.regime) || "" };
+        if(hit) return { score: hit.score, band: bandFor(hit.score), signal: "In " + hit.source + " — scored by the daily engine", regime: regime, live: true };
       }
+      var un = UUNSCORED[sym];
+      if(un) return { unscored: true, price: un.price, priceDate: un.priceDate, reason: un.reason, regime: regime };
+      if(BRIEF || UNIVERSE) return { unknown: true, regime: regime };
       var s = SAMPLE[sym];
       if(s) return { score: s.score, band: s.band, signal: s.signal, regime: s.regime, live: false };
       return { unreachable: true };
@@ -981,15 +1240,17 @@
     function showCard(sym, el){
       lastTicker = sym; lastEl = el || lastEl;
       var d = resolveTicker(sym);
-      if(d.notInBrief || d.unreachable){
+      if(d.unscored || d.unknown || d.unreachable){
         document.getElementById("vcTicker").textContent = "$" + sym;
-        document.getElementById("vcScore").textContent = "—";
+        document.getElementById("vcScore").textContent = d.unscored && d.price ? "$" + d.price.toFixed(2) : "—";
         document.getElementById("vcScore").style.color = "#94a3b8";
-        document.getElementById("vcBand").textContent = "";
+        document.getElementById("vcBand").textContent = d.unscored ? "Not scored today" : "";
         document.getElementById("vcBar").style.width = "0%";
-        document.getElementById("vcSignal").textContent = d.notInBrief
-          ? "Not in today's published brief — the extension scores it live on the page."
-          : "The live brief could not be reached, so no score is shown — VETT never invents a number.";
+        document.getElementById("vcSignal").textContent = d.unscored
+          ? ((d.price ? "Latest price" + (d.priceDate ? " · " + d.priceDate : "") + " — " : "") + d.reason + ". Vett scores names fresh every day. Join the waitlist for one email at launch.")
+          : (d.unknown
+            ? "Not in the latest published scores yet — scores refresh daily. Join the waitlist and get one email at launch."
+            : "The live brief could not be reached, so no score is shown — Vett never invents a number.");
         document.getElementById("vcRegime").textContent = d.regime || "";
         card.classList.remove("sample");
       } else {
@@ -1015,10 +1276,35 @@
 
     /* ── lookup / search ── */
     function lookupCardHTML(sym, d){
-      if(d.notInBrief || d.unreachable){
+      if(d.unscored){
+        var chips1 = tryNames();
+        return '<div class="lookup-card"><div class="demo-popup-header"><span class="demo-popup-ticker">$' + sym + '</span>' +
+          '<span class="demo-sample-pill" style="display:inline-block;background:#1e293b;color:#94a3b8">NOT SCORED TODAY</span></div>' +
+          (d.price ? '<div class="demo-popup-score-row"><span class="demo-popup-score" style="color:#e2e8f0">$' + d.price.toFixed(2) + '</span>' +
+            '<span class="demo-popup-label" style="color:#94a3b8">latest price' + (d.priceDate ? " · " + escHtml(d.priceDate) : "") + '</span></div>' : "") +
+          '<div class="demo-signal">' + escHtml(d.reason) + '.</div>' +
+          '<div class="demo-signal">Not scored today. Vett scores North American names fresh every day, and this one isn\'t in the latest published set. The names below are — or <a href="#waitlistForm" style="color:#7dd3fc">join the waitlist</a> and get one email at launch.</div>' +
+          '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+          chips1.map(function(t){ return '<button class="try-chip" onclick="tryTicker(\'' + t + '\')">$' + t + '</button>'; }).join("") + '</div>' +
+          '<span class="open-page" onclick="location.hash=\'#/ticker/' + sym + '\'">Open the full page ›</span>' +
+          '<div class="demo-popup-footer">Powered by Vett · Not financial advice</div></div>';
+      }
+      if(d.unknown){
+        var sug = closestMatch(sym);
+        var chips = tryNames();
         return '<div class="lookup-card"><div class="demo-popup-header"><span class="demo-popup-ticker">$' + sym + '</span></div>' +
-          '<div class="demo-signal">' + (d.notInBrief ? "Not in today's published brief. In the extension, every ticker on the page gets scored live — tracked or not." : "The live brief could not be reached, so no score is shown — VETT never invents a number.") + '</div>' +
-          '<div class="demo-popup-footer"><a href="#">Powered by VETT</a> · Not financial advice</div></div>';
+          '<div class="demo-signal">No match for that one. It may be a spelling slip — or a real name outside today\'s brief.' +
+          (sug ? ' Did you mean <strong style="color:#7dd3fc">$' + sug + '</strong>?' : '') + '</div>' +
+          '<div class="demo-signal">Try one of these from today\'s brief:</div>' +
+          '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+          chips.map(function(t){ return '<button class="try-chip" onclick="tryTicker(\'' + t + '\')">$' + t + '</button>'; }).join("") + '</div>' +
+          '<div class="demo-signal" style="margin-top:10px">And if it is a real ticker, <a href="#waitlistForm" style="color:#7dd3fc">join the waitlist</a> — one email when the listing lands.</div>' +
+          '<div class="demo-popup-footer">Powered by Vett · Not financial advice</div></div>';
+      }
+      if(d.unreachable){
+        return '<div class="lookup-card"><div class="demo-popup-header"><span class="demo-popup-ticker">$' + sym + '</span></div>' +
+          '<div class="demo-signal">The live brief could not be reached, so no score is shown — Vett never invents a number.</div>' +
+          '<div class="demo-popup-footer">Powered by Vett · Not financial advice</div></div>';
       }
       var color = BAND_COLORS[d.band] || "#3b82f6";
       return '<div class="lookup-card' + (d.live ? "" : " sample") + '"><div class="demo-popup-header"><span class="demo-popup-ticker">$' + sym + '</span>' +
@@ -1028,18 +1314,227 @@
         '<div class="demo-bar-track"><div class="demo-bar-fill" style="width:' + d.score + '%;background:' + color + '"></div></div>' +
         '<div class="demo-signal">' + (d.signal || "") + '</div>' +
         '<div class="demo-regime">Market: <strong>' + (d.regime || "") + '</strong></div>' +
-        '<div class="demo-popup-footer"><a href="#">Powered by VETT</a> · Not financial advice</div></div>';
+        '<span class="open-page" onclick="location.hash=\'#/ticker/' + sym + '\'">Open the full page ›</span>' +
+        '<div class="demo-popup-footer">Powered by Vett · Not financial advice</div></div>';
+    }
+    function tryTicker(t){
+      document.getElementById("lookupInput").value = t;
+      doLookup();
     }
     function doLookup(){
       var q = document.getElementById("lookupInput").value.trim().toUpperCase().replace("$","");
-      if(!q) return;
+      if(!q){
+        document.getElementById("lookupResult").innerHTML =
+          '<div class="lookup-card"><div class="demo-signal">Type a ticker above — then hit Score it.</div>' +
+          '<div class="demo-popup-footer">Powered by Vett · Not financial advice</div></div>';
+        return;
+      }
       document.getElementById("lookupResult").innerHTML = lookupCardHTML(q, resolveTicker(q));
     }
     document.getElementById("lookupBtn").addEventListener("click", doLookup);
     document.getElementById("lookupInput").addEventListener("keydown", function(e){ if(e.key === "Enter") doLookup(); });
 
+
+    /* ── IKEA ONBOARDING (Dec 16): first visit, pick 3
+       tickers you own or follow, see their scores first, name the list.
+       No account — the list lives in localStorage on this device.
+       Skip is always visible; nothing gates the lookup/demo/waitlist.
+       Scores come only from the published universe/brief — unscored and
+       unknown picks keep their honest state, never an invented number.
+       New strings are lane drafts for the Copy Desk; look reuses the
+       waitlist panel + lookup input + chip system (Design reviews). */
+    var DATA_FAILED = false;
+    var OB_LIST_KEY = "vett_list_v1", OB_SKIP_KEY = "vett_onboard_skipped_v1";
+    var obState = "picker";        /* picker | scores | saved | skipped */
+    var obPicks = [];              /* tickers being picked/edited */
+    var obEditing = false;
+
+    function obStore(key, val){
+      try {
+        if(val === undefined){ var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }
+        if(val === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, JSON.stringify(val));
+      } catch(e){ return null; }
+    }
+    function obSaved(){ var l = obStore(OB_LIST_KEY); return (l && l.tickers && l.tickers.length) ? l : null; }
+    function obDataReady(){ return UNIVERSE || !!BRIEF; }
+    function obDateLine(){
+      if(UNIVERSE_DATE) return "Scores from the latest published set · " + UNIVERSE_DATE;
+      if(BRIEF && BRIEF.date) return "Scores from the latest published set · " + BRIEF.date;
+      return "";
+    }
+    function obRowHTML(sym, removable){
+      var d = resolveTicker(sym);
+      var meta = "", right = "";
+      if(d.unscored){
+        meta = "Not scored today — " + escHtml(d.reason) + (d.price ? " · latest price $" + d.price.toFixed(2) + (d.priceDate ? " · " + escHtml(d.priceDate) : "") : "");
+        right = '<div class="ob-score" style="color:#94a3b8">—<span class="band">Not scored</span></div>';
+      } else if(d.unknown){
+        meta = "Not in the latest published scores yet — scores refresh daily.";
+        right = '<div class="ob-score" style="color:#94a3b8">—<span class="band">No score yet</span></div>';
+      } else if(d.unreachable){
+        meta = DATA_FAILED ? "The latest scores could not be reached — no number shown. Vett never invents one."
+                           : "Loading the latest scores…";
+        right = '<div class="ob-score" style="color:#94a3b8">—</div>';
+      } else {
+        var u = USCORED[sym] || UUNSCORED[sym] || {};
+        meta = escHtml([u.market, plainSector(u.sector)].filter(Boolean).join(" · ") || "In the latest published scores");
+        var c = BAND_COLORS[d.band] || "#3b82f6";
+        right = '<div class="ob-score" style="color:' + c + '">' + d.score +
+                '<span class="band">' + d.band + (d.live ? "" : " · SAMPLE") + '</span></div>';
+      }
+      return '<div class="ob-list-row"><div><div class="a">$' + escHtml(sym) + '</div>' +
+             '<div class="b">' + meta + '</div></div>' + right +
+             (removable ? '<button class="ob-skip" data-ob-remove="' + escHtml(sym) + '" aria-label="Remove ' + escHtml(sym) + '">Remove</button>' : '') +
+             '</div>';
+    }
+    function obSuggestions(q){
+      if(!q) return [];
+      var pool = effSyms().concat(Object.keys(UUNSCORED));
+      var seen = {}, scored = [], unscored = [];
+      pool.forEach(function(t){
+        if(seen[t] || obPicks.indexOf(t) !== -1) return;
+        if(t.indexOf(q) === 0){ seen[t] = 1; (USCORED[t] || INDEX[t] ? scored : unscored).push(t); }
+      });
+      scored.sort(); unscored.sort();
+      return scored.concat(unscored).slice(0, 6);
+    }
+    function renderOnboard(){
+      /* data can land mid-typing (brief is idle-deferred): never wipe
+         the visitor's focus or half-typed ticker on re-render */
+      var ae = document.activeElement, keep = null;
+      if(ae && (ae.id === "obInput" || ae.id === "obName"))
+        keep = { id: ae.id, value: ae.value };
+      renderOnboardInner();
+      if(keep){
+        var el = document.getElementById(keep.id);
+        if(el){ el.value = keep.value; el.focus();
+          el.dispatchEvent(new Event("input", { bubbles: true })); }
+      }
+    }
+    function renderOnboardInner(){
+      var panel = document.getElementById("onboardPanel");
+      if(!panel) return;
+      var saved = obSaved();
+      if(obState === "saved" || (saved && obState === "picker" && !obEditing)){
+        obState = "saved";
+        panel.innerHTML =
+          '<div class="ob-label">' + escHtml(saved.name || "My list") + '</div>' +
+          '<div class="ob-sub">' + (obDateLine() ? escHtml(obDateLine()) + ". " : "") +
+          'Saved on this device, no account. Scores refresh daily.</div>' +
+          saved.tickers.map(function(t){ return obRowHTML(t, false); }).join("") +
+          '<div class="ob-actions"><button class="wl-btn" id="obEdit">Edit list</button>' +
+          '<button class="ob-skip" id="obRemoveList">Remove list</button></div>';
+        document.getElementById("obEdit").addEventListener("click", function(){
+          obPicks = saved.tickers.slice(); obEditing = true; obState = "picker"; renderOnboard();
+        });
+        document.getElementById("obRemoveList").addEventListener("click", function(){
+          obStore(OB_LIST_KEY, null); obPicks = []; obEditing = false; obState = "picker"; renderOnboard();
+        });
+        return;
+      }
+      if(obState === "skipped"){
+        panel.className = "onboard ob-reentry";
+        panel.innerHTML = '<button id="obReopen">Make your list — pick 3 tickers you follow.</button>';
+        document.getElementById("obReopen").addEventListener("click", function(){
+          obStore(OB_SKIP_KEY, null); obState = "picker"; renderOnboard();
+        });
+        return;
+      }
+      panel.className = "onboard";
+      if(obState === "scores"){
+        panel.innerHTML =
+          '<div class="ob-label">Your picks, scored</div>' +
+          '<div class="ob-sub">' + (obDateLine() ? escHtml(obDateLine()) + ". " : "") +
+          'Name your list and it will be here every visit — no account, saved on this device.</div>' +
+          obPicks.map(function(t){ return obRowHTML(t, false); }).join("") +
+          '<div class="ob-row" style="margin-top:16px">' +
+          '<input class="ob-input plain" id="obName" maxlength="40" placeholder="Name your list — My stocks" aria-label="List name">' +
+          '<button class="wl-btn" id="obSave">Save my list</button></div>' +
+          '<div class="ob-actions"><button class="ob-skip" id="obBack">Back to picks</button></div>';
+        var nameInp = document.getElementById("obName");
+        if(saved && saved.name) nameInp.value = saved.name;
+        document.getElementById("obSave").addEventListener("click", function(){
+          obStore(OB_LIST_KEY, { name: nameInp.value.trim() || "My list",
+                                 tickers: obPicks.slice(), savedAt: new Date().toISOString().slice(0, 10) });
+          obStore(OB_SKIP_KEY, null); obEditing = false; obState = "saved"; renderOnboard();
+        });
+        document.getElementById("obBack").addEventListener("click", function(){
+          obState = "picker"; renderOnboard();
+        });
+        return;
+      }
+      /* picker */
+      var note = !obDataReady()
+        ? (DATA_FAILED
+            ? "The latest scores could not be reached. You can still pick your 3 and name your list — scores fill in when they load. Vett never invents a number."
+            : "Loading the latest scores…")
+        : "";
+      panel.innerHTML =
+        '<div class="ob-label">Start with your stocks</div>' +
+        '<div class="ob-sub">Pick 3 tickers you own or follow. Vett shows their scores first, every visit. No account — your list stays on this device.</div>' +
+        '<div class="ob-row">' +
+        '<input class="ob-input" id="obInput" maxlength="10" placeholder="Add a ticker you own — AAPL" aria-label="Ticker symbol" autocomplete="off">' +
+        '<button class="wl-btn" id="obAdd">Add</button>' +
+        '<div class="ob-suggest" id="obSuggest"></div></div>' +
+        '<div class="ob-picked" id="obPicked">' +
+          obPicks.map(function(t){
+            return '<button class="try-chip" data-ob-unpick="' + escHtml(t) + '" aria-label="Remove ' + escHtml(t) + '">$' + escHtml(t) + ' ×</button>';
+          }).join("") + '</div>' +
+        '<div class="ob-progress">' + obPicks.length + ' of 3 picked' + (note ? " · " + note : "") + '</div>' +
+        '<div class="ob-actions">' +
+        '<button class="wl-btn" id="obContinue"' + (obPicks.length >= 3 ? "" : " disabled") + '>See their scores</button>' +
+        '<button class="ob-skip" id="obSkip">Skip — just show me the scores</button></div>';
+      var inp = document.getElementById("obInput"), sug = document.getElementById("obSuggest");
+      function addPick(raw){
+        var t = String(raw || "").trim().toUpperCase().replace("$", "");
+        if(!t || obPicks.indexOf(t) !== -1 || obPicks.length >= 10) return;
+        if(t.slice(-3) === ".LG") return;   /* Vett is North America only */
+        obPicks.push(t); renderOnboard();
+        var i2 = document.getElementById("obInput"); if(i2) i2.focus();
+      }
+      inp.addEventListener("input", function(){
+        var q = inp.value.trim().toUpperCase();
+        var hits = obSuggestions(q);
+        if(!hits.length){ sug.style.display = "none"; sug.innerHTML = ""; return; }
+        sug.innerHTML = hits.map(function(t){
+          var d = resolveTicker(t);
+          var right = d.unscored ? "not scored today" : (d.score != null ? d.score + " · " + d.band : "");
+          return '<button type="button" data-ob-pick="' + escHtml(t) + '"><span>$' + escHtml(t) +
+                 '</span><span class="b">' + escHtml(right) + '</span></button>';
+        }).join("");
+        sug.style.display = "block";
+        sug.querySelectorAll("[data-ob-pick]").forEach(function(b){
+          b.addEventListener("click", function(){ addPick(b.getAttribute("data-ob-pick")); });
+        });
+      });
+      inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); addPick(inp.value); } });
+      document.getElementById("obAdd").addEventListener("click", function(){ addPick(inp.value); });
+      panel.querySelectorAll("[data-ob-unpick]").forEach(function(b){
+        b.addEventListener("click", function(){
+          obPicks = obPicks.filter(function(t){ return t !== b.getAttribute("data-ob-unpick"); });
+          renderOnboard();
+        });
+      });
+      document.getElementById("obContinue").addEventListener("click", function(){
+        if(obPicks.length){ obState = "scores"; renderOnboard(); }
+      });
+      document.getElementById("obSkip").addEventListener("click", function(){
+        obStore(OB_SKIP_KEY, true); obEditing = false; obState = "skipped"; renderOnboard();
+        var lk = document.querySelector(".lookup-wrap");
+        if(lk) lk.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    (function initOnboard(){
+      if(obSaved()) obState = "saved";
+      else if(obStore(OB_SKIP_KEY)) obState = "skipped";
+      renderOnboard();
+    })();
+
     showCard("NVDA", null); /* his mock's resting state: card open, top-right */
-    loadBrief();
+    loadUniverse();
+    if(window.requestIdleCallback){ requestIdleCallback(loadBrief, { timeout: 2500 }); }
+    else { setTimeout(loadBrief, 1200); }
 
     /* STYLE PASS v3 — 3D parallax: the demo browser tilts a breath toward the cursor */
     (function(){
@@ -1056,6 +1551,104 @@
       });
       wrap.addEventListener("mouseleave", function(){ box.style.transform = "rotateY(0deg) rotateX(0deg)"; });
     })();
+
+    /* ── FRONT DOOR: per-ticker lookup page (adopted Dec 10) ──
+       Answer first; depth behind it in the Dec 9 order. Every section
+       carries sourced facts or its honest state + next step. The
+       extension card is frozen; nothing here touches it. */
+    function tpEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+    function renderTickerPage(sym){
+      sym = String(sym || "").toUpperCase();
+      var scored = USCORED[sym], un = UUNSCORED[sym], idx = INDEX[sym];
+      var d = resolveTicker(sym);
+      var sector = (scored && scored.sector) || (un && un.sector) || "";
+      var market = (scored && scored.market) || (un && un.market) || "";
+      var price = (scored && scored.price) || (un && un.price) || null;
+      var priceDate = (scored && scored.priceDate) || (un && un.priceDate) || "";
+      var h = '<span class="tp-back" onclick="location.hash=\'#/\'">‹ All tickers</span>';
+      h += '<div class="tp-sym">$' + tpEsc(sym) + '</div>';
+      h += '<div class="tp-sub">' + tpEsc([market, plainSector(sector)].filter(Boolean).join(" · ") || "North America") + (UNIVERSE_DATE ? " · scores published " + tpEsc(UNIVERSE_DATE) : "") + '</div>';
+      if(d.score != null && !d.unscored && !d.unknown && !d.unreachable){
+        var color = BAND_COLORS[d.band] || "#3b82f6";
+        h += '<div class="tp-answer"><div><div class="tp-score">' + d.score + '<small>/100</small></div>' +
+             '<div class="tp-band" style="color:' + color + '">' + d.band + '</div></div>';
+        if(price) h += '<div><div class="tp-price">$' + price.toFixed(2) + '</div><div class="tp-plabel">latest price' + (priceDate ? " · " + tpEsc(priceDate) : "") + '</div></div>';
+        h += '</div><div class="tp-bar"><i style="width:' + d.score + '%;background:' + color + '"></i></div>';
+        h += '<div class="tp-regime">' + tpEsc(d.signal || "") + (d.regime ? ' · Market: <strong>' + tpEsc(d.regime) + '</strong>' : "") + '</div>';
+      } else if(d.unscored){
+        h += '<div class="tp-answer"><div><div class="tp-score" style="font-size:44px">No score yet</div>' +
+             '<div class="tp-band" style="color:#94a3b8">' + tpEsc(d.reason) + '</div></div>';
+        if(price) h += '<div><div class="tp-price">$' + price.toFixed(2) + '</div><div class="tp-plabel">latest price' + (priceDate ? " · " + tpEsc(priceDate) : "") + '</div></div>';
+        h += '</div><div class="tp-regime">Vett scores North American names fresh every day. This page fills in the day it is scored.</div>';
+      } else {
+        h += '<div class="tp-answer"><div><div class="tp-score" style="font-size:44px">Not in today\'s scores</div></div></div>';
+        var sug = closestMatch(sym);
+        h += '<div class="tp-regime">' + (sug ? 'Did you mean <span class="open-page" style="margin:0" onclick="location.hash=\'#/ticker/' + sug + '\'">$' + sug + '</span>? ' : "") +
+             'Search above for a covered name — or add the free extension and every ticker on the pages you read gets scored live.</div>';
+      }
+      /* 01 peers */
+      var peers = [];
+      if(sector){
+        peers = Object.keys(USCORED).filter(function(t){ return t !== sym && USCORED[t].sector === sector; })
+          .sort(function(a,b){ return Math.abs(USCORED[a].score - (d.score||50)) - Math.abs(USCORED[b].score - (d.score||50)); })
+          .slice(0,5);
+      }
+      h += '<div class="tp-sec"><h3><span>01</span>Vs its industry</h3>';
+      if(peers.length){
+        h += peers.map(function(t){ var p = USCORED[t], c = BAND_COLORS[p.band] || "#3b82f6";
+          return '<div class="tp-peer" onclick="location.hash=\'#/ticker/' + t + '\'"><div><div class="a">$' + t + '</div>' +
+                 '<div class="b">' + tpEsc(plainSector(p.sector)) + '</div></div>' +
+                 '<div style="text-align:right"><span class="tp-chip" style="color:' + c + '">' + p.score + '</span>' +
+                 '<div class="b">' + p.band + '</div></div></div>'; }).join("");
+        h += '<div class="tp-note">Same-sector names scored today, nearest score first. Tap any name for its page.</div>';
+      } else {
+        h += '<div class="tp-note">Peer comparison lands here once this name carries a sector in the published universe. Until then, search a sector peer above.</div>';
+      }
+      h += '</div>';
+      /* 02–05 depth sections: honest states until sources wire */
+      var secs = [
+        ["02","Three-year financials","Revenue, profit and EPS for the last three filed years, structured from SEC EDGAR filings (companyfacts) — each figure dated to its filing. Not wired for this name yet; the table lands here, sourced, the day the EDGAR pull covers it."],
+        ["03","Connections","Not here yet — this section fills from company filings, sourced and dated, as coverage lands."],
+        ["04","Management & board","Not here yet — named executives and directors will appear here, from proxy filings."],
+        ["05","Future, as facts","Not here yet — announced, dated facts only, never a forecast."]
+      ];
+      secs.forEach(function(s){
+        h += '<div class="tp-sec"><h3><span>' + s[0] + '</span>' + s[1] + '</h3><div class="tp-note">' + s[2] + '</div></div>';
+      });
+      h += '<div class="tp-ext"><div class="a">Vett, on every page you read</div>' +
+           '<div class="b">The free Chrome extension scores any ticker on any financial page — hover a name, see its score, click through to a page like this one.</div>' +
+           '<div style="margin-top:14px"><a class="btn-primary" href="#demo" onclick="location.hash=\'#/\';return false;">See it working</a></div></div>';
+      h += '<div class="tp-note" style="margin-top:18px">Scores and method only — no buy, sell or hold calls. <a href="https://tolulop3.github.io/investos/" target="_blank" rel="noopener" style="color:#7dd3fc">The method</a> · <a href="https://tolulop3.github.io/investos/latest_brief.json" target="_blank" rel="noopener" style="color:#7dd3fc">The record</a></div>';
+      document.getElementById("tickerPage").innerHTML = h;
+      document.body.classList.add("on-ticker");
+      window.scrollTo(0,0);
+    }
+    function routeFrontDoor(){
+      var m = location.hash.match(/^#\/ticker\/([A-Za-z0-9.]+)/);
+      if(m){ renderTickerPage(m[1]); }
+      else { document.body.classList.remove("on-ticker"); }
+    }
+    window.addEventListener("hashchange", routeFrontDoor);
+    routeFrontDoor();
+  </script>
+  <script>
+    /* Waitlist: $0 bridge — composes the signup email in the visitor's
+       mail app. Swap WL_ENDPOINT for a form service when one is approved;
+       the UI does not change. */
+    var WL_ENDPOINT = "";
+    document.getElementById("waitlistForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var email = document.getElementById("wlEmail").value.trim();
+      if(!email) return;
+      if(WL_ENDPOINT){
+        fetch(WL_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({email: email, list: "vett-waitlist"})}).catch(function(){});
+      } else {
+        location.href = "mailto:john8ade@gmail.com?subject=" + encodeURIComponent("Vett waitlist") +
+          "&body=" + encodeURIComponent("Add me to the Vett waitlist: " + email);
+      }
+      document.getElementById("wlDone").style.display = "block";
+    });
   </script>
 </body>
 </html>

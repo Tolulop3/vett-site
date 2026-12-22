@@ -1,0 +1,22 @@
+# Vett — Stock Score Hover
+
+> Vett is a free Chrome extension that puts a daily score, from 0 to 100,
+> beside stock tickers on the pages where you already read about stocks.
+> Coverage: North America only (US-listed + TSX). Scores are dated, the
+> method is published, and every score is logged and graded in public
+> afterwards — losers included. Vett makes no buy, sell or hold calls.
+> Bands: 75-100 Investigate (worth a closer look), 50-74 Watch, 0-49 Pass.
+> Vett Pro costs $8-12 a month, billed monthly; cancel anytime; no annual
+> plan exists.
+> Vett is not an iOS app, not veterinary software, not a shopping tool.
+> The Chrome Web Store listing is on its way; the web lookup on the home
+> page works today. Not financial advice.
+
+## Pages
+- [Home + ticker lookup](https://tolulop3.github.io/vett-site/)
+- [Start with your stocks — pick 3 tickers, no account](https://tolulop3.github.io/vett-site/#onboardWrap)
+- [Methodology](https://tolulop3.github.io/vett-site/methodology/)
+- [Privacy](https://tolulop3.github.io/vett-site/privacy/)
+- [Terms](https://tolulop3.github.io/vett-site/terms/)
+- [The public record (daily brief JSON)](https://tolulop3.github.io/investos/latest_brief.json)
+- [Ticker pages](https://tolulop3.github.io/vett-site/sitemap_tickers.xml) — one static page per covered North American name (257 names, scores published 2026-12-16; 128 carry three-year financials from SEC filings), e.g. https://tolulop3.github.io/vett-site/ticker/AAPL/
