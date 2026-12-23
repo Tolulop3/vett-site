@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#0a0f1e" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vett — Stock Score Hover</title>
-  <meta name="description" id="metaDesc" content="See a score for any stock ticker, instantly. Hover over any ticker on any page. From an engine that runs daily." />
+  <meta name="description" id="metaDesc" content="See a score for North American stocks. Instantly. Every score uses the same frozen formula, and every band is published." />
   <link rel="icon" type="image/svg+xml" href="assets/vett_favicon.svg" />
   <link rel="preconnect" href="https://tolulop3.github.io" />
   <link rel="canonical" href="https://tolulop3.github.io/vett-site/" />
@@ -737,17 +737,16 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-eyebrow">Chrome Extension · Free</div>
-      <h1>See a <span>score</span> for any stock. Instantly.</h1>
-      <p class="hero-sub">
-        Hover over any ticker on any page and Vett shows its score for today,
-        what the market is doing, and the reason behind the number — from an engine that runs daily<span id="heroClaim"></span>.
-      </p>
+      <h1>See a <span>score</span> for <span id="heroCount"></span>North American stocks. Instantly.</h1>
+      <p class="hero-sub">Every score uses the same frozen formula, and every band is published: Investigate at 85 and up, Watch from 60, Pass below 60. ETFs show facts only, no verdict.</p>
+      <p class="hero-sub" id="heroScope">Names scored today across the US and TSX. If a name is not covered yet, the page says so plainly. Vett never invents a number.</p>
+      <p class="hero-sub" id="heroCaution">A flag means read the reason before the score.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="#waitlistForm">
+        <a class="btn-primary" href="#demo">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          Join the waitlist
+          See it working
         </a>
-        <a class="btn-secondary" href="#how-it-works">How it works</a>
+        <a class="btn-secondary" href="#waitlistForm">Join the waitlist</a>
       </div>
       <div class="cta-note">Chrome Web Store listing on its way — <a href="#demo" style="color:#7dd3fc">see it working below</a>.</div>
     </section>
@@ -763,7 +762,7 @@
     <div class="lookup-wrap">
       <div class="demo-label">Look up a ticker</div>
       <div class="lookup-box">
-        <input class="lookup-input" id="lookupInput" placeholder="Look up any ticker — BAM.TO" maxlength="10" aria-label="Ticker symbol">
+        <input class="lookup-input" id="lookupInput" placeholder="Look up a ticker — BAM.TO" maxlength="10" aria-label="Ticker symbol">
         <button class="lookup-btn" id="lookupBtn">Score it</button>
       </div>
       <div class="lookup-hint" id="lookupHint">Scores come from the latest published set, dated on the page.</div>
@@ -837,8 +836,8 @@
     <section class="ext-band">
       <div class="ext-copy">
         <div class="ext-kicker">The extension</div>
-        <h2 class="ext-title">Vett, on every page you read.</h2>
-        <p class="ext-body">The free Chrome extension scores any ticker on any financial page — hover a name, see its score, right there. No tab-switching. No spreadsheet.</p>
+        <h2 class="ext-title">Vett, where you read.</h2>
+        <p class="ext-body">The free Chrome extension scores covered tickers on financial pages. Hover a name, see its score, right there. No tab-switching. No spreadsheet.</p>
         <a class="btn-primary ext-cta" href="#waitlistForm">Join the waitlist</a>
         <div class="ext-note">Chrome Web Store listing on its way — one email at launch, nothing else.</div>
       </div>
@@ -894,7 +893,7 @@
         <div class="step">
           <div class="step-num">3</div>
           <div class="step-body">
-            <h3>Hover over any ticker</h3>
+            <h3>Hover over a covered ticker</h3>
             <p>A popup appears with the ticker's current score (0–100), current market regime, and the top signal driving that score.</p>
           </div>
         </div>
@@ -1017,7 +1016,7 @@
         var t = String(n.ticker).toUpperCase();
         if(t.slice(-3) === ".LG") return;   /* Vett is North America only */
         if(n.scored_today && typeof n.score_public === "number"){
-          USCORED[t] = { score: Math.round(n.score_public), band: n.band || bandFor(n.score_public), sector: n.sector || "", market: n.market || "", price: (typeof n.price === "number") ? n.price : null, priceDate: n.price_date || "" };
+          USCORED[t] = { score: Math.round(n.score_public), band: n.band || bandFor(n.score_public), sector: n.sector || "", market: n.market || "", price: (typeof n.price === "number") ? n.price : null, priceDate: n.price_date || "", caution: n.caution || null };
         } else {
           UUNSCORED[t] = { price: (typeof n.price === "number") ? n.price : null,
                            priceDate: n.price_date || "", sector: n.sector || "", market: n.market || "",
@@ -1039,6 +1038,15 @@
         .then(function(u){
           if(timer) clearTimeout(timer);
           buildUniverse(u); UNIVERSE = true; UNIVERSE_DATE = String(u.generated_at || "").slice(0, 10);
+          (function(){ var sc=(u.names||[]).filter(function(n){return n.scored_today;});
+            var s=(typeof u.scored_count==="number")?u.scored_count:sc.length;
+            var c=sc.filter(function(n){return n.caution;}).length;
+            window.__vettScored=s; window.__vettCaution=c;
+            var hc=document.getElementById("heroCount"); if(hc) hc.textContent=s+" ";
+            var hs=document.getElementById("heroScope"); if(hs) hs.textContent=s+" names scored today across the US and TSX. If a name is not covered yet, the page says so plainly. Vett never invents a number.";
+            var hk=document.getElementById("heroCaution"); if(hk) hk.textContent="Caution flag on "+c+" of "+s+" names today. A flag means read the reason before the score.";
+            var md=document.getElementById("metaDesc"); if(md) md.setAttribute("content","See a score for "+s+" North American stocks. Instantly. Every score uses the same frozen formula, and every band is published.");
+          })();
           if(!renderHeadlines()) pickDemoTickers();
           showCard(lastTicker || "NVDA", lastEl); routeFrontDoor(); renderOnboard();
         })
@@ -1089,9 +1097,8 @@
       if(typeof n !== "number"){ claimUnavailable(); return; }   /* no number is ever rendered without the brief */
       var cs=document.getElementById("claimStat"); cs.textContent = fmt(n); cs.style.fontSize=""; cs.style.lineHeight="";
       var bd = document.getElementById("briefDate"); if(bd && j.date) bd.textContent = "Brief dated " + j.date + ".";
-      document.getElementById("heroClaim").textContent = " with " + fmt(n) + " picks held to their full term and graded";
       var md = document.getElementById("metaDesc");
-      if(md) md.setAttribute("content", "See a score for any stock ticker, instantly. Hover over any ticker on any page. From an engine that runs daily, with " + fmt(n) + " picks held to their full term and graded.");
+      if(md && window.__vettScored) md.setAttribute("content", "See a score for " + window.__vettScored + " North American stocks. Instantly. Every score uses the same frozen formula, and every band is published.");
     }
 
     function claimUnavailable(){
@@ -1201,7 +1208,7 @@
       var hint = document.getElementById("lookupHint");
       if(hint) hint.textContent = "Scores from the latest published set" + (UNIVERSE_DATE ? " · " + UNIVERSE_DATE : "") + " — try " + syms.slice(0, 4).join(" · ");
       var inp = document.getElementById("lookupInput");
-      if(inp) inp.placeholder = "Look up any ticker — " + syms[0];
+      if(inp) inp.placeholder = "Look up a ticker — " + syms[0];
     }
 
     function resolveTicker(sym){
@@ -1571,9 +1578,12 @@
       if(d.score != null && !d.unscored && !d.unknown && !d.unreachable){
         var color = BAND_COLORS[d.band] || "#3b82f6";
         h += '<div class="tp-answer"><div><div class="tp-score">' + d.score + '<small>/100</small></div>' +
-             '<div class="tp-band" style="color:' + color + '">' + d.band + '</div></div>';
+             '<div class="tp-band" style="color:' + color + '">' + d.band + '</div>' +
+             '<div class="tp-note">This band is a research priority, not a return forecast. It tells you where to look first. It does not predict what the stock will do.</div></div>';
         if(price) h += '<div><div class="tp-price">$' + price.toFixed(2) + '</div><div class="tp-plabel">latest price' + (priceDate ? " · " + tpEsc(priceDate) : "") + '</div></div>';
         h += '</div><div class="tp-bar"><i style="width:' + d.score + '%;background:' + color + '"></i></div>';
+        if(scored && scored.caution){ h += '<p class="tp-caution" style="color:#f59e0b;font-weight:700">\u26a0 ' + tpEsc(scored.caution) + '</p>' +
+          '<div class="tp-note">' + (window.__vettScored ? ("Caution flag on " + window.__vettCaution + " of " + window.__vettScored + " names today. ") : "") + 'A flag means read the reason before the score.</div>'; }
         h += '<div class="tp-regime">' + tpEsc(d.signal || "") + (d.regime ? ' · Market: <strong>' + tpEsc(d.regime) + '</strong>' : "") + '</div>';
       } else if(d.unscored){
         h += '<div class="tp-answer"><div><div class="tp-score" style="font-size:44px">No score yet</div>' +
@@ -1584,7 +1594,7 @@
         h += '<div class="tp-answer"><div><div class="tp-score" style="font-size:44px">Not in today\'s scores</div></div></div>';
         var sug = closestMatch(sym);
         h += '<div class="tp-regime">' + (sug ? 'Did you mean <span class="open-page" style="margin:0" onclick="location.hash=\'#/ticker/' + sug + '\'">$' + sug + '</span>? ' : "") +
-             'Search above for a covered name — or add the free extension and every ticker on the pages you read gets scored live.</div>';
+             'Search above for a covered name — or add the free extension and covered tickers on the pages you read get scored live.</div>';
       }
       /* 01 peers */
       var peers = [];
@@ -1615,8 +1625,8 @@
       secs.forEach(function(s){
         h += '<div class="tp-sec"><h3><span>' + s[0] + '</span>' + s[1] + '</h3><div class="tp-note">' + s[2] + '</div></div>';
       });
-      h += '<div class="tp-ext"><div class="a">Vett, on every page you read</div>' +
-           '<div class="b">The free Chrome extension scores any ticker on any financial page — hover a name, see its score, click through to a page like this one.</div>' +
+      h += '<div class="tp-ext"><div class="a">Vett, where you read</div>' +
+           '<div class="b">The free Chrome extension scores covered tickers on financial pages. Hover a name, see its score, click through to a page like this one.</div>' +
            '<div style="margin-top:14px"><a class="btn-primary" href="#demo" onclick="location.hash=\'#/\';return false;">See it working</a></div></div>';
       h += '<div class="tp-note" style="margin-top:18px">Scores and method only — no buy, sell or hold calls. <a href="https://tolulop3.github.io/investos/" target="_blank" rel="noopener" style="color:#7dd3fc">The method</a> · <a href="https://tolulop3.github.io/investos/latest_brief.json" target="_blank" rel="noopener" style="color:#7dd3fc">The record</a></div>';
       document.getElementById("tickerPage").innerHTML = h;
