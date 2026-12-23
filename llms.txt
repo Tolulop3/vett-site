@@ -19,4 +19,4 @@
 - [Privacy](https://tolulop3.github.io/vett-site/privacy/)
 - [Terms](https://tolulop3.github.io/vett-site/terms/)
 - [The public record (daily brief JSON)](https://tolulop3.github.io/investos/latest_brief.json)
-- [Ticker pages](https://tolulop3.github.io/vett-site/sitemap_tickers.xml) — one static page per covered North American name (257 names, scores published 2026-12-16; 128 carry three-year financials from SEC filings), e.g. https://tolulop3.github.io/vett-site/ticker/AAPL/
+- [Ticker pages](https://tolulop3.github.io/vett-site/sitemap_tickers.xml) — one static page per covered North American name (277 names, scores published 2026-12-23; 128 carry three-year financials from SEC filings), e.g. https://tolulop3.github.io/vett-site/ticker/AAPL/
