@@ -965,7 +965,7 @@
     var BRIEF = null;           /* null = brief unreachable → labelled sample fallback */
     var INDEX = {};             /* ticker -> {score, source} built from the brief's scored lists */
 
-    function bandFor(score){ return score >= 75 ? "Investigate" : (score >= 50 ? "Watch" : "Pass"); }
+    function bandFor(score){ return score >= 85 ? "Investigate" : (score >= 60 ? "Watch" : "Pass"); }
     function fmt(n){ return n.toLocaleString("en-US"); }
 
     function buildIndex(j){
@@ -1063,7 +1063,7 @@
     }
     function tryNames(){
       var syms = effSyms();
-      var inv = syms.filter(function(s){ var e = effScored(s); return e && (e.band === "Investigate" || e.score >= 75); });
+      var inv = syms.filter(function(s){ var e = effScored(s); return e && (e.band === "Investigate" || e.score >= 85); });
       return (inv.length ? inv : syms).slice(0, 3);
     }
 
@@ -1173,7 +1173,7 @@
       function firstWhere(list, ok){ for(var k = 0; k < list.length; k++){ if(ok(list[k])) return list[k]; } return null; }
       function sc(s){ var e = effScored(s); return e ? e.score : 0; }
       function etf(s){ var e = INDEX[s]; return !!(e && e.etf); }
-      var invC = syms.filter(function(s){ return sc(s) >= 75; });
+      var invC = syms.filter(function(s){ return sc(s) >= 85; });
       var passC = syms.filter(function(s){ return sc(s) < 50; });
       var inv = firstWhere(invC, function(s){ return !etf(s) && isUS(s); })
              || firstWhere(invC, function(s){ return !etf(s); })

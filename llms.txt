@@ -5,7 +5,7 @@
 > Coverage: North America only (US-listed + TSX). Scores are dated, the
 > method is published, and every score is logged and graded in public
 > afterwards — losers included. Vett makes no buy, sell or hold calls.
-> Bands: 75-100 Investigate (worth a closer look), 50-74 Watch, 0-49 Pass.
+> Bands: 85-100 Investigate (worth a closer look), 60-84 Watch, below 60 Pass. ETFs are facts only — no score, no verdict.
 > Vett Pro costs $8-12 a month, billed monthly; cancel anytime; no annual
 > plan exists.
 > Vett is not an iOS app, not veterinary software, not a shopping tool.
