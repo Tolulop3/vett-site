@@ -726,9 +726,9 @@
 
   <nav>
     <div class="nav-logo">V<em>E</em>TT</div>
-    <a class="nav-cta" href="#waitlistForm">
+    <a class="nav-cta" href="#lookup">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-      Join the waitlist
+      Look up a ticker
     </a>
   </nav>
 
@@ -737,18 +737,18 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-eyebrow">Chrome Extension · Free</div>
-      <h1>See a <span>score</span> for <span id="heroCount"></span>North American stocks. Instantly.</h1>
+      <h1>See a <span>score</span> for <span id="heroCount">204 </span>North American stocks. Instantly.</h1>
       <p class="hero-sub">Every score uses the same frozen formula, and every band is published: Investigate at 85 and up, Watch from 60, Pass below 60. ETFs show facts only, no verdict.</p>
-      <p class="hero-sub" id="heroScope">Names scored today across the US and TSX. If a name is not covered yet, the page says so plainly. Vett never invents a number.</p>
-      <p class="hero-sub" id="heroCaution">A flag means read the reason before the score.</p>
+      <p class="hero-sub" id="heroScope">204 names scored today across the US and TSX. If a name is not covered yet, the page says so plainly. Vett never invents a number.</p>
+      <p class="hero-sub" id="heroCaution">Caution flag on 42 of 204 names today. A flag means read the reason before the score.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="#demo">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           See it working
         </a>
-        <a class="btn-secondary" href="#waitlistForm">Join the waitlist</a>
+        <a class="btn-secondary" href="#lookup">Look up a ticker</a>
       </div>
-      <div class="cta-note">Chrome Web Store listing on its way — <a href="#demo" style="color:#7dd3fc">see it working below</a>.</div>
+      <div class="cta-note">Chrome Web Store listing on its way, not yet installable — <a href="#lookup" style="color:#7dd3fc">look up a ticker</a> or <a href="#demo" style="color:#7dd3fc">see it working below</a>.</div>
     </section>
 
 
@@ -759,7 +759,7 @@
     </div>
 
     <!-- LOOKUP (v2 graft) -->
-    <div class="lookup-wrap">
+    <div class="lookup-wrap" id="lookup">
       <div class="demo-label">Look up a ticker</div>
       <div class="lookup-box">
         <input class="lookup-input" id="lookupInput" placeholder="Look up a ticker — BAM.TO" maxlength="10" aria-label="Ticker symbol">
@@ -767,18 +767,6 @@
       </div>
       <div class="lookup-hint" id="lookupHint">Scores come from the latest published set, dated on the page.</div>
       <div class="lookup-result" id="lookupResult"></div>
-    </div>
-
-    <div class="waitlist-wrap">
-      <form class="waitlist" id="waitlistForm">
-        <div class="wl-label">Be there when the listing lands</div>
-        <div class="wl-sub">One email when Vett is live on the Chrome Web Store. Nothing else, ever.</div>
-        <div class="wl-row">
-          <input class="wl-input" id="wlEmail" type="email" required placeholder="you@example.com" aria-label="Email address">
-          <button class="wl-btn" type="submit">Join the waitlist</button>
-        </div>
-        <div class="wl-done" id="wlDone">Your mail app should open with the message ready. Hit send and you're on the list.<br>Nothing opened? Email john8ade@gmail.com with the subject &quot;Vett waitlist.&quot;</div>
-      </form>
     </div>
 
     <!-- FRONT DOOR: per-ticker page -->
@@ -838,8 +826,8 @@
         <div class="ext-kicker">The extension</div>
         <h2 class="ext-title">Vett, where you read.</h2>
         <p class="ext-body">The free Chrome extension scores covered tickers on financial pages. Hover a name, see its score, right there. No tab-switching. No spreadsheet.</p>
-        <a class="btn-primary ext-cta" href="#waitlistForm">Join the waitlist</a>
-        <div class="ext-note">Chrome Web Store listing on its way — one email at launch, nothing else.</div>
+        <a class="btn-primary ext-cta" href="#lookup">Look up a ticker</a>
+        <div class="ext-note">Chrome Web Store listing on its way, not yet installable.</div>
       </div>
       <div class="ext-shot"><img src="assets/vett-hover-card.jpg" width="1120" height="700" loading="lazy" decoding="async" alt="The Vett extension showing a score card over a financial page"></div>
     </section>
@@ -859,8 +847,8 @@
     <!-- STATS -->
     <div class="stats">
       <div class="stat">
-        <div class="stat-num" id="claimStat" style="font-size:19px;line-height:1.3">Loading the record…</div>
-        <div class="stat-label">Picks held to their full term, then graded<br><span style="font-size:12px">Each pick counts only after its full holding period ends. <span id="briefDate">Updated daily from the public record.</span></span></div>
+        <div class="stat-num" id="claimStat">2,489</div>
+        <div class="stat-label">Picks held to their full term, then graded<br><span style="font-size:12px">Each pick counts only after its full holding period ends. <span id="briefDate">Brief dated December 23, 2026.</span></span></div>
       </div>
       <div class="stat">
         <div class="stat-num">Daily</div>
@@ -879,8 +867,8 @@
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
-            <h3>Install the extension</h3>
-            <p>One click from the Chrome Web Store, once the listing is live. No account needed, and no data collected from you.</p>
+            <h3>Look up a ticker</h3>
+            <p>Scores come from the latest published set, dated on the page. The extension follows once the Chrome Web Store listing is live.</p>
           </div>
         </div>
         <div class="step">
@@ -1254,9 +1242,9 @@
         document.getElementById("vcBand").textContent = d.unscored ? "Not scored today" : "";
         document.getElementById("vcBar").style.width = "0%";
         document.getElementById("vcSignal").textContent = d.unscored
-          ? ((d.price ? "Latest price" + (d.priceDate ? " · " + d.priceDate : "") + " — " : "") + d.reason + ". Vett scores names fresh every day. Join the waitlist for one email at launch.")
+          ? ((d.price ? "Latest price" + (d.priceDate ? " · " + d.priceDate : "") + " — " : "") + d.reason + ". Vett scores names fresh every day. Look up a ticker above.")
           : (d.unknown
-            ? "Not in the latest published scores yet — scores refresh daily. Join the waitlist and get one email at launch."
+            ? "Not in the latest published scores yet — scores refresh daily. Look up a ticker above."
             : "The live brief could not be reached, so no score is shown — Vett never invents a number.");
         document.getElementById("vcRegime").textContent = d.regime || "";
         card.classList.remove("sample");
@@ -1290,7 +1278,7 @@
           (d.price ? '<div class="demo-popup-score-row"><span class="demo-popup-score" style="color:#e2e8f0">$' + d.price.toFixed(2) + '</span>' +
             '<span class="demo-popup-label" style="color:#94a3b8">latest price' + (d.priceDate ? " · " + escHtml(d.priceDate) : "") + '</span></div>' : "") +
           '<div class="demo-signal">' + escHtml(d.reason) + '.</div>' +
-          '<div class="demo-signal">Not scored today. Vett scores North American names fresh every day, and this one isn\'t in the latest published set. The names below are — or <a href="#waitlistForm" style="color:#7dd3fc">join the waitlist</a> and get one email at launch.</div>' +
+          '<div class="demo-signal">Not scored today. Vett scores North American names fresh every day, and this one isn\'t in the latest published set. The names below are — or <a href="#lookup" style="color:#7dd3fc">look up a ticker</a>.</div>' +
           '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
           chips1.map(function(t){ return '<button class="try-chip" onclick="tryTicker(\'' + t + '\')">$' + t + '</button>'; }).join("") + '</div>' +
           '<span class="open-page" onclick="location.hash=\'#/ticker/' + sym + '\'">Open the full page ›</span>' +
@@ -1305,7 +1293,7 @@
           '<div class="demo-signal">Try one of these from today\'s brief:</div>' +
           '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
           chips.map(function(t){ return '<button class="try-chip" onclick="tryTicker(\'' + t + '\')">$' + t + '</button>'; }).join("") + '</div>' +
-          '<div class="demo-signal" style="margin-top:10px">And if it is a real ticker, <a href="#waitlistForm" style="color:#7dd3fc">join the waitlist</a> — one email when the listing lands.</div>' +
+          '<div class="demo-signal" style="margin-top:10px">And if it is a real ticker, <a href="#lookup" style="color:#7dd3fc">look up a ticker</a>.</div>' +
           '<div class="demo-popup-footer">Powered by Vett · Not financial advice</div></div>';
       }
       if(d.unreachable){
@@ -1640,25 +1628,6 @@
     }
     window.addEventListener("hashchange", routeFrontDoor);
     routeFrontDoor();
-  </script>
-  <script>
-    /* Waitlist: $0 bridge — composes the signup email in the visitor's
-       mail app. Swap WL_ENDPOINT for a form service when one is approved;
-       the UI does not change. */
-    var WL_ENDPOINT = "";
-    document.getElementById("waitlistForm").addEventListener("submit", function(e){
-      e.preventDefault();
-      var email = document.getElementById("wlEmail").value.trim();
-      if(!email) return;
-      if(WL_ENDPOINT){
-        fetch(WL_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"},
-          body: JSON.stringify({email: email, list: "vett-waitlist"})}).catch(function(){});
-      } else {
-        location.href = "mailto:john8ade@gmail.com?subject=" + encodeURIComponent("Vett waitlist") +
-          "&body=" + encodeURIComponent("Add me to the Vett waitlist: " + email);
-      }
-      document.getElementById("wlDone").style.display = "block";
-    });
   </script>
 </body>
 </html>
