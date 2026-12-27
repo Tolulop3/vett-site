@@ -26,4 +26,16 @@ border-bottom:1px solid #16213a;text-decoration:none;color:#e2e8f0;font-weight:7
 <div class="ext"><strong>Vett, where you read</strong>
 <p class="note">The free Chrome extension scores covered tickers on financial pages. Hover a name, see its score, click through to a page like this one. Chrome Web Store listing on its way, not yet installable — <a href="../../#lookup">look up a ticker</a>.</p></div>
 <p class="note">Scores and method only — no buy, sell or hold calls. <a href="../../methodology/">Methodology</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a> · <a href="https://tolulop3.github.io/investos/latest_brief.json">The record</a></p>
-</body></html>
+<script>
+(function(){var sym=document.querySelector('.sym');if(!sym)return;var t=sym.textContent.replace('$','').trim();
+fetch('https://tolulop3.github.io/investos/universe_na.json').then(function(r){return r.json()}).then(function(u){
+var n=(u.names||[]).filter(function(x){return String(x.ticker).toUpperCase()===t})[0];if(!n)return;
+var vs=(typeof n.verdict_score==='number')?n.verdict_score:null, vd=n.verdict||n.band||null;
+var colors={Investigate:'#16a34a',Watch:'#d97706',Pass:'#dc2626'};
+if(vd&&vs!==null){var sc=document.querySelector('.score');if(sc)sc.innerHTML=Math.round(vs)+'<small>/100</small>';
+var b=document.querySelector('.band');if(b){b.textContent=vd;b.style.color=colors[vd]||'';}
+var bar=document.querySelector('.bar i');if(bar){bar.style.width=vs+'%';bar.style.background=colors[vd]||'';}
+var sub=document.querySelector('.sub');if(sub&&n.verdict_date)sub.textContent=sub.textContent.replace(/scores published.*$/,'verdict '+n.verdict_date+' · from the last market close');}
+if(typeof n.price==='number'){var p=document.querySelector('.price');if(p)p.textContent='$'+n.price.toFixed(2);}
+}).catch(function(){});})();
+</script></body></html>

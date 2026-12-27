@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="A free 0-100 score beside stock tickers. Daily, dated, graded in public — losers included." />
   <meta name="twitter:image" content="https://tolulop3.github.io/vett-site/assets/vett_og_2026-12-16.png" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vett — Stock Score Hover","applicationCategory":"FinanceApplication","operatingSystem":"Chrome","url":"https://tolulop3.github.io/vett-site/","description":"Free Chrome extension that puts a daily 0-100 score beside stock tickers (US + TSX). Scores are dated, the method is published, and every score is graded in public afterwards. No buy, sell or hold calls.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","availability":"https://schema.org/PreOrder"},{"@type":"Offer","name":"Vett Pro","priceSpecification":{"@type":"UnitPriceSpecification","price":"8-12","priceCurrency":"USD","unitText":"month"},"availability":"https://schema.org/PreOrder"}]}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vett — Stock Score Hover","applicationCategory":"FinanceApplication","operatingSystem":"Chrome","url":"https://tolulop3.github.io/vett-site/","description":"Free Chrome extension that puts a daily 0-100 score beside stock tickers (US + TSX). Scores are dated, the method is published, and every score is graded in public afterwards. No buy, sell or hold calls.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}]}
   </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -803,7 +803,7 @@
             </div>
             <div class="demo-popup-score-row">
               <span class="demo-popup-score" id="vcScore">82</span>
-              <span class="demo-popup-label" id="vcBand">Investigate</span>
+              <span class="demo-popup-label" id="vcBand">Watch</span>
               <span class="demo-popup-max">/100</span>
             </div>
             <div class="demo-bar-track">
@@ -838,7 +838,7 @@
       <div class="fact-kicker">The facts, in plain words</div>
       <p>Vett is a Chrome extension. It puts a free score, from 0 to 100, beside stock tickers — on the pages where you already read about stocks.</p>
       <p>Vett is not an iOS app. It is not veterinary software. It is not a shopping tool. It makes no buy, sell or hold calls: it shows a score, and what the score is made of.</p>
-      <p>Vett Pro costs $8–12 a month, billed monthly. You can cancel anytime. No annual plan exists.</p>
+      <p>Vett is free for now.</p>
       
       <p>The method is published, in plain words: <a href="https://tolulop3.github.io/investos/">the method</a>.</p>
       <p>Every score Vett gives is logged, and graded in public afterwards — losers included: <a href="https://tolulop3.github.io/investos/latest_brief.json">the record</a>.</p>
@@ -888,8 +888,8 @@
         <div class="step">
           <div class="step-num">4</div>
           <div class="step-body">
-            <h3>Scores refresh daily</h3>
-            <p>The underlying engine runs daily and Vett pulls the latest brief automatically — you always see today's data, not yesterday's.</p>
+            <h3>Verdicts update after the close</h3>
+            <p>The underlying engine runs daily and Vett pulls the latest brief automatically — verdicts come from the last market close and are dated on the card.</p>
           </div>
         </div>
       </div>
@@ -945,7 +945,7 @@
     function plainSector(x){ return SECTOR_PLAIN[x] || x || ""; }
     var BRIEF_URL = "https://tolulop3.github.io/investos/latest_brief.json";
     var SAMPLE = {
-      NVDA: { score: 82, band: "Investigate", signal: "Momentum + volume confirm trend", regime: "BULL" },
+      NVDA: { score: 82, band: "Watch", signal: "Momentum + volume confirm trend", regime: "BULL" },
       AMD:  { score: 47, band: "Pass",        signal: "Below its 50-day average after a three-week slide", regime: "BULL" }
     };
     var BAND_COLORS = { "Investigate": "#16a34a", "Watch": "#d97706", "Pass": "#dc2626" };
@@ -1003,8 +1003,10 @@
         if(!n || !n.ticker) return;
         var t = String(n.ticker).toUpperCase();
         if(t.slice(-3) === ".LG") return;   /* Vett is North America only */
-        if(n.scored_today && typeof n.score_public === "number"){
-          USCORED[t] = { score: Math.round(n.score_public), band: n.band || bandFor(n.score_public), sector: n.sector || "", market: n.market || "", price: (typeof n.price === "number") ? n.price : null, priceDate: n.price_date || "", caution: n.caution || null };
+        var vs = (typeof n.verdict_score === "number") ? n.verdict_score : ((typeof n.last_verdict_score === "number") ? n.last_verdict_score : null);
+        var vd = n.verdict || n.last_verdict || n.band || null;
+        if(vd && vs !== null){
+          USCORED[t] = { score: Math.round(vs), band: vd, verdictDate: n.verdict_date || n.last_verdict_date || "", sector: n.sector || "", market: n.market || "", price: (typeof n.price === "number") ? n.price : null, priceDate: n.price_date || "", caution: n.caution || null };
         } else {
           UUNSCORED[t] = { price: (typeof n.price === "number") ? n.price : null,
                            priceDate: n.price_date || "", sector: n.sector || "", market: n.market || "",
@@ -1169,7 +1171,7 @@
       function sc(s){ var e = effScored(s); return e ? e.score : 0; }
       function etf(s){ var e = INDEX[s]; return !!(e && e.etf); }
       var invC = syms.filter(function(s){ return sc(s) >= 85; });
-      var passC = syms.filter(function(s){ return sc(s) < 50; });
+      var passC = syms.filter(function(s){ return sc(s) < 60; });
       var inv = firstWhere(invC, function(s){ return !etf(s) && isUS(s); })
              || firstWhere(invC, function(s){ return !etf(s); })
              || firstWhere(invC, function(s){ return true; });
@@ -1202,7 +1204,7 @@
     function resolveTicker(sym){
       var regime = (BRIEF && BRIEF.market_regime && BRIEF.market_regime.regime) || "";
       var u = USCORED[sym];
-      if(u) return { score: u.score, band: u.band, signal: "In the latest published scores" + (UNIVERSE_DATE ? " · " + UNIVERSE_DATE : ""), regime: regime, live: true };
+      if(u) return { score: u.score, band: u.band, signal: "Verdict from the last market close" + (u.verdictDate ? " · " + u.verdictDate : ""), regime: regime, live: true };
       if(BRIEF){
         var hit = INDEX[sym];
         if(hit) return { score: hit.score, band: bandFor(hit.score), signal: "In " + hit.source + " — scored by the daily engine", regime: regime, live: true };
