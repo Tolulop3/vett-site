@@ -6,7 +6,6 @@
 > method is published, and every score is logged and graded in public
 > afterwards — losers included. Vett makes no buy, sell or hold calls.
 > Bands: 85-100 Investigate (worth a closer look), 60-84 Watch, below 60 Pass. ETFs are facts only — no score, no verdict.
-> plan exists.
 > Vett is not an iOS app, not veterinary software, not a shopping tool.
 > The Chrome Web Store listing is on its way; the web lookup on the home
 > page works today. Not financial advice.
@@ -17,5 +16,5 @@
 - [Methodology](https://tolulop3.github.io/vett-site/methodology/)
 - [Privacy](https://tolulop3.github.io/vett-site/privacy/)
 - [Terms](https://tolulop3.github.io/vett-site/terms/)
-- [The public record (daily brief JSON)](https://tolulop3.github.io/investos/latest_brief.json)
-- [Ticker pages](https://tolulop3.github.io/vett-site/sitemap_tickers.xml) — one static page per covered North American name (285 names, verdicts dated 2026-12-29; 128 carry three-year financials from SEC filings), e.g. https://tolulop3.github.io/vett-site/ticker/AAPL/
+- [The public record](https://tolulop3.github.io/vett-site/record/)
+- [Ticker pages](https://tolulop3.github.io/vett-site/sitemap_tickers.xml) — one static page per covered North American name (285 names, verdicts dated 2026-12-29; 123 carry three-year financials from SEC filings), e.g. https://tolulop3.github.io/vett-site/ticker/AAPL/
