@@ -28,7 +28,7 @@ border-bottom:1px solid #16213a;text-decoration:none;color:#e2e8f0;font-weight:7
 <p class="note">Scores and method only — no buy, sell or hold calls. <a href="../../methodology/">Methodology</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a> · <a href="../../record/">The record</a></p>
 <script>
 (function(){var sym=document.querySelector('.sym');if(!sym)return;var t=sym.textContent.replace('$','').trim();
-fetch('https://tolulop3.github.io/investos/universe_na.json').then(function(r){return r.json()}).then(function(u){
+fetch('../../universe_na.json').then(function(r){return r.json()}).then(function(u){
 var n=(u.names||[]).filter(function(x){return String(x.ticker).toUpperCase()===t})[0];if(!n)return;
 var vs=(typeof n.verdict_score==='number')?n.verdict_score:null, vd=n.verdict||n.band||null;
 var colors={Investigate:'#16a34a',Watch:'#d97706',Pass:'#dc2626'};

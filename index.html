@@ -225,7 +225,21 @@
     }
 
     .demo-text {
-      /* hybrid graft: text is live — tickers inside it carry the working hover */
+      /* hybrid graft: text is live — tickers inside it carry the working hover.
+         Text column stops short of the card column so the sample card can
+         never cover the sentence it demonstrates. */
+      max-width: calc(100% - 232px);
+    }
+    .demo-prompt { max-width: calc(100% - 232px); }
+    @media (max-width: 760px) {
+      .demo-text, .demo-prompt { max-width: none; }
+      .demo-content { min-height: 0; }
+      .demo-popup {
+        position: relative;
+        top: auto !important; left: auto !important; right: auto !important;
+        width: min(240px, 100%);
+        margin-top: 16px;
+      }
     }
 
     .demo-ticker {
@@ -329,13 +343,6 @@
       margin-bottom: 6px;
     }
 
-    .demo-regime {
-      font-size: 11px;
-      color: #64748b;
-      margin-bottom: 6px;
-    }
-
-    .demo-regime strong { color: #94a3b8; }
 
     .demo-popup-footer {
       font-size: 10px;
@@ -639,7 +646,7 @@
     .tp-plabel { color: #64748b; font-size: 13px; margin-top: 6px; }
     .tp-bar { height: 8px; border-radius: 4px; background: #1e293b; margin: 20px 0 8px; overflow: hidden; }
     .tp-bar i { display: block; height: 100%; border-radius: 4px; }
-    .tp-regime { color: #94a3b8; font-size: 14px; }
+    .tp-meta { color: #94a3b8; font-size: 14px; }
     .tp-sec { border-top: 1px solid #1e293b; padding: 26px 0 6px; margin-top: 26px; }
     .tp-sec h3 { color: #e2e8f0; font-size: 19px; font-weight: 700; }
     .tp-sec h3 span { color: #3b82f6; margin-right: 10px; }
@@ -807,7 +814,6 @@
             </div>
             <div class="demo-signal" id="vcCaution" style="color:#f59e0b;font-weight:700;display:none"></div>
             <div class="demo-signal" id="vcSignal">Momentum + volume confirm trend</div>
-            <div class="demo-regime">Market backdrop: <strong id="vcRegime">rising market (bull)</strong></div>
             <div class="demo-popup-footer">
               Powered by Vett · Not financial advice
             </div>
@@ -837,7 +843,7 @@
       <p>Vett is not an iOS app. It is not veterinary software. It is not a shopping tool. It makes no buy, sell or hold calls: it shows a score, and what the score is made of.</p>
       <p>Vett is free for now.</p>
       
-      <p>The method is published, in plain words: <a href="https://tolulop3.github.io/investos/">the method</a>.</p>
+      <p>The method is published, in plain words: <a href="methodology/">the method</a>.</p>
       <p>Every score Vett gives is logged, and graded in public afterwards — losers included: <a href="record/">the record</a>.</p>
     </section>
 
@@ -845,7 +851,7 @@
     <div class="stats">
       <div class="stat">
         <div class="stat-num" id="claimStat" style="font-size:19px;line-height:1.3">2,603</div>
-        <div class="stat-label">InvestOS picks held to their full term, then graded (not Vett verdicts; Vett's own record since 23 Dec 2026 is still building)<br><span style="font-size:12px">Each pick counts only after its full holding period ends. <span id="briefDate">Brief dated December 30, 2026.</span></span></div>
+        <div class="stat-label">Earlier research picks held to their full term, then graded (not Vett verdicts; Vett's own record since 23 Dec 2026 is still building)<br><span style="font-size:12px">Each pick counts only after its full holding period ends. <span id="briefDate">Brief dated December 30, 2026.</span></span></div>
       </div>
       <div class="stat">
         <div class="stat-num">Daily</div>
@@ -879,7 +885,7 @@
           <div class="step-num">3</div>
           <div class="step-body">
             <h3>Hover over a covered ticker</h3>
-            <p>A popup appears with the ticker's current score (0–100), the market backdrop in plain words, and the top signal driving that score.</p>
+            <p>A popup appears with the ticker's score (0–100), its band, any caution flag, and the date the verdict was set.</p>
           </div>
         </div>
         <div class="step">
@@ -937,13 +943,13 @@
        Behaviour mined from the rejected redesign (reference only):
        fetch the public brief live; when it is unreachable, fall back
        to the embedded sample data AND label the card SAMPLE.
-       BRIEF_URL: the InvestOS lane wires the public brief URL here. */
+       BRIEF_URL: the public brief, mirrored into this site. */
     var SECTOR_PLAIN = {"TECH":"Technology","TECH_CA":"Technology (Canada)","TECH_INTERNET":"Technology — Internet","TECH_SOFTWARE":"Technology — Software","TECH_SEMIS":"Technology — Semiconductors","TECH_IT":"Technology — IT services","DEFENSE":"Defense","HEALTHCARE":"Healthcare","FINANCIALS":"Financials","UTILITIES":"Utilities","INFRA":"Infrastructure","INDUSTRIALS":"Industrials","ENERGY":"Energy","CANADIAN_ENERGY":"Energy (Canada)","OIL_PRODUCERS":"Oil producers","CONSUMER":"Consumer","TELECOM":"Telecom","REIT":"Real estate (REITs)","AUTO":"Autos","MATERIALS":"Materials","BANKS":"Banks","CANADIAN_BANKS":"Banks (Canada)","FINTECH":"Fintech","CYBERSECURITY":"Cybersecurity","BIOTECH":"Biotech","GOLD":"Gold","ETF_INTL":"International ETFs","ETF_CA":"Canadian ETFs","ETF_SECTOR":"Sector ETFs","ETF_US":"US ETFs","TSX_BROAD":"Broad-market ETFs (TSX)"};
     function plainSector(x){ return SECTOR_PLAIN[x] || x || ""; }
-    var BRIEF_URL = "https://tolulop3.github.io/investos/latest_brief.json";
+    var BRIEF_URL = "latest_brief.json";
     var SAMPLE = {
-      NVDA: { score: 82, band: "Watch", signal: "Momentum + volume confirm trend", regime: "BULL" },
-      AMD:  { score: 47, band: "Pass",        signal: "Below its 50-day average after a three-week slide", regime: "BULL" }
+      NVDA: { score: 82, band: "Watch", signal: "Sample card — hover a covered ticker for its live score" },
+      AMD:  { score: 47, band: "Pass",        signal: "Sample card — hover a covered ticker for its live score" }
     };
     var BAND_COLORS = { "Investigate": "#16a34a", "Watch": "#d97706", "Pass": "#dc2626" };
     var BRIEF = null;           /* null = brief unreachable → labelled sample fallback */
@@ -952,7 +958,6 @@
     function bandFor(score){ return score >= 85 ? "Investigate" : (score >= 60 ? "Watch" : "Pass"); }
     function fmt(n){ return n.toLocaleString("en-US"); }
     function plainDate(x){ if(!x) return ""; var m=String(x).match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return x; var mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]; return (+m[3])+" "+mo+" "+m[1]; }
-    function plainRegime(x){ var r=String(x||"").toUpperCase(); if(r==="BULL") return "rising market (bull)"; if(r==="BEAR") return "falling market (bear)"; if(r==="NEUTRAL"||r==="SIDEWAYS") return "flat market"; return r ? r.toLowerCase()+" market" : ""; }
 
     function buildIndex(j){
       var idx = {};
@@ -978,7 +983,7 @@
        show live price + the plain reason; a string matching nothing gets
        closest-match suggestions. Universe unreachable → the brief behaviour
        below runs exactly as before. No score is ever invented. */
-    var UNIVERSE_URL = "https://tolulop3.github.io/investos/universe_na.json";
+    var UNIVERSE_URL = "universe_na.json";
     var USCORED = {};    /* ticker -> {score, band} from the universe file */
     var UUNSCORED = {};  /* ticker -> {price, priceDate, reason} */
     var UNIVERSE = false;
@@ -988,7 +993,7 @@
       if(detail){
         var parts = String(detail).split("·").map(function(s){ return s.replace(/^\s*(FHSA|TFSA|RRSP)\s*:\s*/i, "").trim(); }).filter(Boolean);
         d = parts.filter(function(v, i){ return parts.indexOf(v) === i; }).join(" · ")
-                 .replace(/\([A-Z][A-Z_]*\)\s*:?\s*/g, "");   /* internal regime codes never face the public */
+                 .replace(/\([A-Z][A-Z_]*\)\s*:?\s*/g, "");   /* internal codes never face the public */
         if(/FHSA|TFSA|RRSP/.test(d)) d = "";   /* account-internal shorthand never faces the public */
       }
       if(code === "below_score_floor") return "Below the score floor today" + (d ? " — " + d : "");
@@ -1201,15 +1206,23 @@
       if(inp) inp.placeholder = "Look up a ticker — " + syms[0];
     }
 
+    /* Dropped names: had a public verdict, then left coverage. Their last
+       verdict stays on record and will be graded; lookup says so plainly
+       instead of pretending they never existed. */
+    var DROPPED = {
+      "THC":    { band: "Investigate", score: 86.6, verdictDate: "2026-12-24" },
+      "GWO.TO": { band: "Watch",       score: 70,   verdictDate: "2026-12-24" },
+      "QCOM":   { band: "Pass",        score: 40,   verdictDate: "2026-12-24" }
+    };
     function resolveTicker(sym){
-      var regime = plainRegime((BRIEF && BRIEF.market_regime && BRIEF.market_regime.regime) || "");
       var u = USCORED[sym];
-      if(u) return { score: u.score, band: u.band, caution: u.caution, signal: "Verdict set after the close" + (u.verdictDate ? " on " + plainDate(u.verdictDate) : ""), regime: regime, live: true };
+      if(u) return { score: u.score, band: u.band, caution: u.caution, signal: "Verdict set after the close" + (u.verdictDate ? " on " + plainDate(u.verdictDate) : ""), live: true };
       var un = UUNSCORED[sym];
-      if(un) return { unscored: true, factsOnly: un.factsOnly, price: un.price, priceDate: un.priceDate, reason: un.reason, caution: un.caution, regime: regime };
-      if(UNIVERSE) return { unknown: true, regime: regime };
+      if(un) return { unscored: true, factsOnly: un.factsOnly, price: un.price, priceDate: un.priceDate, reason: un.reason, caution: un.caution };
+      if(DROPPED[sym]) return { dropped: true, band: DROPPED[sym].band, score: DROPPED[sym].score, verdictDate: DROPPED[sym].verdictDate };
+      if(UNIVERSE) return { unknown: true };
       var sm = SAMPLE[sym];
-      if(sm) return { score: sm.score, band: sm.band, signal: sm.signal, regime: plainRegime(sm.regime), live: false };
+      if(sm) return { score: sm.score, band: sm.band, signal: sm.signal, live: false };
       return { unreachable: true };
     }
 
@@ -1228,26 +1241,26 @@
       bar.style.width = d.score + "%"; bar.style.background = color;
       var ce=document.getElementById(prefix + "Caution"); if(ce){ ce.textContent = d.caution ? "\u26a0 " + d.caution : ""; ce.style.display = d.caution ? "block" : "none"; }
       document.getElementById(prefix + "Signal").textContent = d.signal || "";
-      document.getElementById(prefix + "Regime").textContent = d.regime || "";
     }
 
     function showCard(sym, el){
       lastTicker = sym; lastEl = el || lastEl;
       var d = resolveTicker(sym);
-      if(d.unscored || d.unknown || d.unreachable){
+      if(d.unscored || d.unknown || d.unreachable || d.dropped){
         document.getElementById("vcTicker").textContent = "$" + sym;
         document.getElementById("vcScore").textContent = d.unscored && d.price ? "$" + d.price.toFixed(2) : "—";
         document.getElementById("vcScore").style.color = "#94a3b8";
-        document.getElementById("vcBand").textContent = d.unscored ? (d.factsOnly ? "Facts only" : "Not scored") : "";
+        document.getElementById("vcBand").textContent = d.dropped ? "No longer covered" : (d.unscored ? (d.factsOnly ? "Facts only" : "Not scored") : "");
         document.getElementById("vcBar").style.width = "0%";
         var vce=document.getElementById("vcCaution"); if(vce){ vce.textContent = (d.factsOnly ? "" : (d.caution ? "\u26a0 " + d.caution : "")); vce.style.display = vce.textContent ? "block" : "none"; }
-        document.getElementById("vcSignal").textContent = d.unscored
+        document.getElementById("vcSignal").textContent = d.dropped
+          ? "No longer covered. Last verdict " + d.band + " (" + d.score + "/100) on " + plainDate(d.verdictDate) + " stays in the logged record."
+          : d.unscored
           ? (d.factsOnly ? "ETF: facts only by design. No score and no verdict for ETFs." + (d.price ? " Latest price" + (d.priceDate ? " on " + plainDate(d.priceDate) : "") + "." : "")
              : ((d.price ? "Latest price" + (d.priceDate ? " on " + plainDate(d.priceDate) : "") + " — " : "") + d.reason + ". Look up a covered ticker above."))
           : (d.unknown
             ? "Not in the published scores. Look up a covered ticker above."
             : "The live brief could not be reached, so no score is shown — Vett never invents a number.");
-        document.getElementById("vcRegime").textContent = d.regime || "";
         card.classList.remove("sample");
       } else {
         fillCard("vc", sym, d);
@@ -1272,6 +1285,13 @@
 
     /* ── lookup / search ── */
     function lookupCardHTML(sym, d){
+      if(d.dropped){
+        return '<div class="lookup-card"><div class="demo-popup-header"><span class="demo-popup-ticker">$' + sym + '</span>' +
+          '<span class="demo-sample-pill" style="display:inline-block;background:#1e293b;color:#94a3b8">NO LONGER COVERED</span></div>' +
+          '<div class="demo-signal">No longer covered. Its last verdict was <strong style="color:#e2e8f0">' + d.band + ' (' + d.score + '/100)</strong>, set ' + plainDate(d.verdictDate) + '. That verdict stays in the logged record and will be graded like every other.</div>' +
+          '<a class="open-page" href="ticker/' + sym + '/">Open the full page ›</a>' +
+          '<div class="demo-popup-footer">Powered by Vett · Not financial advice</div></div>';
+      }
       if(d.unscored){
         var chips1 = tryNames();
         return '<div class="lookup-card"><div class="demo-popup-header"><span class="demo-popup-ticker">$' + sym + '</span>' +
@@ -1312,7 +1332,6 @@
         '<div class="demo-bar-track"><div class="demo-bar-fill" style="width:' + d.score + '%;background:' + color + '"></div></div>' +
         (d.caution ? '<div class="demo-signal" style="color:#f59e0b;font-weight:700">\u26a0 ' + escHtml(d.caution) + '</div>' : '') +
         '<div class="demo-signal">' + escHtml(d.signal || "") + '</div>' +
-        (d.regime ? '<div class="demo-regime">Market backdrop: <strong>' + escHtml(d.regime) + '</strong></div>' : '') +
         '<span class="open-page" onclick="location.hash=\'#/ticker/' + sym + '\'">Open the full page ›</span>' +
         '<div class="demo-popup-footer">Powered by Vett · Not financial advice</div></div>';
     }
@@ -1321,6 +1340,33 @@
       doLookup();
     }
     var COMPANY_ALIASES={"APPLE INC.": "AAPL", "APPLE": "AAPL", "AMGEN INC.": "AMGN", "AMGEN": "AMGN", "THE BOEING COMPANY": "BA", "BOEING": "BA", "SALESFORCE, INC.": "CRM", "SALESFORCE": "CRM", "THE WALT DISNEY COMPANY": "DIS", "WALT DISNEY": "DIS", "THE GOLDMAN SACHS GROUP, INC.": "GS", "GOLDMAN SACHS GROUP": "GS", "THE HOME DEPOT, INC.": "HD", "HOME DEPOT": "HD", "INTERNATIONAL BUSINESS MACHINES CORPORATION": "IBM", "INTERNATIONAL BUSINESS MACHINES": "IBM", "INTEL CORPORATION": "INTC", "INTEL": "INTC", "JOHNSON & JOHNSON": "JNJ", "JPMORGAN CHASE & CO.": "JPM", "JPMORGAN CHASE": "JPM", "JPMORGAN": "JPM", "JP MORGAN CHASE": "JPM", "THE COCA-COLA COMPANY": "KO", "COCA-COLA": "KO", "MCDONALD'S CORPORATION": "MCD", "MCDONALD'S": "MCD", "MERCK & CO., INC.": "MRK", "MERCK": "MRK", "MICROSOFT CORPORATION": "MSFT", "MICROSOFT": "MSFT", "NIKE, INC.": "NKE", "NIKE": "NKE", "THE PROCTER & GAMBLE COMPANY": "PG", "PROCTER & GAMBLE": "PG", "UNITEDHEALTH GROUP INCORPORATED": "UNH", "UNITEDHEALTH GROUP": "UNH", "VERIZON COMMUNICATIONS INC.": "VZ", "VERIZON COMMUNICATIONS": "VZ", "VERIZON": "VZ", "WALMART INC.": "WMT", "WALMART": "WMT", "ABBOTT LABORATORIES": "ABT", "ADOBE INC.": "ADBE", "ADOBE": "ADBE", "AUTOMATIC DATA PROCESSING, INC.": "ADP", "AUTOMATIC DATA PROCESSING": "ADP", "AMERICAN ELECTRIC POWER COMPANY, INC.": "AEP", "AMERICAN ELECTRIC POWER": "AEP", "ADVANCED MICRO DEVICES, INC.": "AMD", "ADVANCED MICRO DEVICES": "AMD", "AMERICAN TOWER CORPORATION": "AMT", "AMERICAN TOWER": "AMT", "AMERICAN TOWER CORPORATION (REI": "AMT", "AMAZON.COM, INC.": "AMZN", "AMAZON": "AMZN", "BROADCOM INC.": "AVGO", "BROADCOM": "AVGO", "BANK OF AMERICA CORPORATION": "BAC", "BANK OF AMERICA": "BAC", "BRISTOL-MYERS SQUIBB COMPANY": "BMY", "BRISTOL-MYERS SQUIBB": "BMY", "CHIPOTLE MEXICAN GRILL, INC.": "CMG", "CHIPOTLE MEXICAN GRILL": "CMG", "CHIPOTLE": "CMG", "COSTCO WHOLESALE CORPORATION": "COST", "COSTCO WHOLESALE": "COST", "COSTCO": "COST", "CROWDSTRIKE HOLDINGS, INC.": "CRWD", "CROWDSTRIKE HOLDINGS": "CRWD", "CROWDSTRIKE": "CRWD", "DATADOG, INC.": "DDOG", "DATADOG": "DDOG", "DUKE ENERGY CORPORATION": "DUK", "DUKE ENERGY": "DUK", "DUKE ENERGY CORPORATION (HOLDIN": "DUK", "EOG RESOURCES, INC.": "EOG", "EOG RESOURCES": "EOG", "FORD MOTOR COMPANY": "F", "FORD MOTOR": "F", "GENERAL DYNAMICS CORPORATION": "GD", "GENERAL DYNAMICS": "GD", "GE AEROSPACE": "GE", "GILEAD SCIENCES, INC.": "GILD", "GILEAD SCIENCES": "GILD", "GENERAL MOTORS COMPANY": "GM", "GENERAL MOTORS": "GM", "HILTON WORLDWIDE HOLDINGS INC.": "HLT", "HILTON WORLDWIDE HOLDINGS": "HLT", "HOWMET AEROSPACE INC.": "HWM", "HOWMET AEROSPACE": "HWM", "KINDER MORGAN, INC.": "KMI", "KINDER MORGAN": "KMI", "L3HARRIS TECHNOLOGIES, INC.": "LHX", "L3HARRIS TECHNOLOGIES": "LHX", "ELI LILLY AND COMPANY": "LLY", "ELI LILLY": "LLY", "LOCKHEED MARTIN CORPORATION": "LMT", "LOCKHEED MARTIN": "LMT", "LOWE'S COMPANIES, INC.": "LOW", "LOWE'S COMPANIES": "LOW", "MARRIOTT INTERNATIONAL, INC.": "MAR", "MARRIOTT INTERNATIONAL": "MAR", "MONDELEZ INTERNATIONAL, INC.": "MDLZ", "MONDELEZ INTERNATIONAL": "MDLZ", "META PLATFORMS, INC.": "META", "META PLATFORMS": "META", "ALTRIA GROUP, INC.": "MO", "ALTRIA GROUP": "MO", "MONOLITHIC POWER SYSTEMS, INC.": "MPWR", "MONOLITHIC POWER SYSTEMS": "MPWR", "MORGAN STANLEY": "MS", "MICRON TECHNOLOGY, INC.": "MU", "MICRON TECHNOLOGY": "MU", "NEXTERA ENERGY, INC.": "NEE", "NEXTERA ENERGY": "NEE", "NETFLIX, INC.": "NFLX", "NETFLIX": "NFLX", "NORTHROP GRUMMAN CORPORATION": "NOC", "NORTHROP GRUMMAN": "NOC", "NVIDIA CORPORATION": "NVDA", "NVIDIA": "NVDA", "NXP SEMICONDUCTORS N.V.": "NXPI", "NXP SEMICONDUCTORS": "NXPI", "REALTY INCOME CORPORATION": "O", "REALTY INCOME": "O", "ORACLE CORPORATION": "ORCL", "ORACLE": "ORCL", "PALO ALTO NETWORKS, INC.": "PANW", "PALO ALTO NETWORKS": "PANW", "PEPSICO, INC.": "PEP", "PEPSICO": "PEP", "REGENERON PHARMACEUTICALS, INC.": "REGN", "REGENERON PHARMACEUTICALS": "REGN", "STARBUCKS CORPORATION": "SBUX", "STARBUCKS": "SBUX", "THE SOUTHERN COMPANY": "SO", "SOUTHERN COMPANY": "SO", "TARGET CORPORATION": "TGT", "THE TJX COMPANIES, INC.": "TJX", "TJX COMPANIES": "TJX", "THERMO FISHER SCIENTIFIC INC.": "TMO", "THERMO FISHER SCIENTIFIC": "TMO", "TESLA, INC.": "TSLA", "TESLA": "TSLA", "TEXAS INSTRUMENTS INCORPORATED": "TXN", "TEXAS INSTRUMENTS": "TXN", "UNION PACIFIC CORPORATION": "UNP", "UNION PACIFIC": "UNP", "VICI PROPERTIES INC.": "VICI", "VICI PROPERTIES": "VICI", "WELLS FARGO & COMPANY": "WFC", "WELLS FARGO": "WFC", "THE WILLIAMS COMPANIES, INC.": "WMB", "WILLIAMS COMPANIES": "WMB", "XCEL ENERGY INC.": "XEL", "XCEL ENERGY": "XEL", "COINBASE GLOBAL, INC.": "COIN", "COINBASE GLOBAL": "COIN", "COINBASE": "COIN", "ROBINHOOD MARKETS, INC.": "HOOD", "ROBINHOOD MARKETS": "HOOD", "ROBINHOOD": "HOOD", "LULULEMON ATHLETICA INC.": "LULU", "LULULEMON ATHLETICA": "LULU", "MONGODB, INC.": "MDB", "MONGODB": "MDB", "OKTA, INC.": "OKTA", "OKTA": "OKTA", "PALANTIR TECHNOLOGIES INC.": "PLTR", "PALANTIR TECHNOLOGIES": "PLTR", "PALANTIR": "PLTR", "RIVIAN AUTOMOTIVE, INC.": "RIVN", "RIVIAN AUTOMOTIVE": "RIVN", "SNOWFLAKE INC.": "SNOW", "SNOWFLAKE": "SNOW", "SOFI TECHNOLOGIES, INC.": "SOFI", "SOFI TECHNOLOGIES": "SOFI", "VEEVA SYSTEMS INC.": "VEEV", "VEEVA SYSTEMS": "VEEV", "ZSCALER, INC.": "ZS", "ZSCALER": "ZS", "AMC ENTERTAINMENT HOLDINGS, INC.": "AMC", "AMC ENTERTAINMENT HOLDINGS": "AMC", "BLACKBERRY LIMITED": "BB.TO", "BLACKBERRY": "BB.TO", "AGNICO EAGLE MINES LIMITED": "AEM.TO", "AGNICO EAGLE MINES": "AEM.TO", "AGNICO EAGLE": "AEM.TO", "BROOKFIELD ASSET MANAGEMENT LTD.": "BAM.TO", "BROOKFIELD ASSET MANAGEMENT": "BAM.TO", "BANK OF MONTREAL": "BMO.TO", "BROOKFIELD CORPORATION": "BN.TO", "THE BANK OF NOVA SCOTIA": "BNS.TO", "BANK OF NOVA SCOTIA": "BNS.TO", "SCOTIABANK": "BNS.TO", "CANADIAN IMPERIAL BANK OF COMMERCE": "CM.TO", "CIBC": "CM.TO", "CANADIAN NATURAL RESOURCES LIMITED": "CNQ.TO", "CANADIAN NATURAL RESOURCES": "CNQ.TO", "CANADIAN PACIFIC KANSAS CITY LIMITED": "CP.TO", "CANADIAN PACIFIC KANSAS CITY": "CP.TO", "CANADIAN PACIFIC": "CP.TO", "CENOVUS ENERGY INC.": "CVE.TO", "CENOVUS ENERGY": "CVE.TO", "CENOVUS": "CVE.TO", "ENBRIDGE INC.": "ENB.TO", "ENBRIDGE": "ENB.TO", "FAIRFAX FINANCIAL HOLDINGS LIMITED": "FFH.TO", "FAIRFAX FINANCIAL": "FFH.TO", "FAIRFAX FINANCIAL HOLDINGS": "FFH.TO", "MANULIFE FINANCIAL CORPORATION": "MFC.TO", "MANULIFE FINANCIAL": "MFC.TO", "MANULIFE": "MFC.TO", "NUTRIEN LTD.": "NTR.TO", "NUTRIEN": "NTR.TO", "ROYAL BANK OF CANADA": "RY.TO", "RBC": "RY.TO", "SUN LIFE FINANCIAL INC.": "SLF.TO", "SUN LIFE FINANCIAL": "SLF.TO", "SUN LIFE": "SLF.TO", "THE TORONTO-DOMINION BANK": "TD.TO", "TORONTO-DOMINION BANK": "TD.TO", "TD BANK": "TD.TO", "TC ENERGY CORPORATION": "TRP.TO", "TC ENERGY": "TRP.TO", "WHEATON PRECIOUS METALS CORP.": "WPM.TO", "WHEATON PRECIOUS METALS": "WPM.TO", "INTUITIVE SURGICAL, INC.": "ISRG", "INTUITIVE SURGICAL": "ISRG", "EXXONMOBIL HOLDINGS CORPORATION": "XOM", "EXXONMOBIL HOLDINGS": "XOM", "SUNCOR ENERGY INC.": "SU.TO", "SUNCOR ENERGY": "SU.TO", "SUNCOR": "SU.TO"};
+    /* Famous names the alias table missed (checker Dec 30). */
+    Object.assign(COMPANY_ALIASES, {
+      "GOOGLE": "GOOGL", "ALPHABET": "GOOGL", "ALPHABET INC.": "GOOGL", "ALPHABET INC": "GOOGL",
+      "SHOPIFY": "SHOP", "SHOPIFY INC.": "SHOP", "SHOPIFY INC": "SHOP",
+      "VISA": "V", "VISA INC.": "V", "MASTERCARD": "MA", "MASTERCARD INCORPORATED": "MA",
+      "PFIZER": "PFE", "PFIZER INC.": "PFE",
+      "APPLE": "AAPL", "AMAZON": "AMZN", "MICROSOFT": "MSFT", "NVIDIA": "NVDA",
+      "TESLA": "TSLA", "META": "META", "FACEBOOK": "META", "NETFLIX": "NFLX",
+      "ENBRIDGE": "ENB.TO", "ROYAL BANK": "RY.TO", "RBC": "RY.TO",
+      "TD BANK": "TD.TO", "TORONTO DOMINION": "TD.TO", "SCOTIABANK": "BNS.TO",
+      "GREAT-WEST LIFECO": "GWO.TO", "GREAT WEST LIFECO": "GWO.TO",
+      "QUALCOMM": "QCOM", "TENET HEALTHCARE": "THC"
+    });
+    /* One canonical form for every search surface: $ prefix stripped,
+       company names resolved, bare Canadian symbols (ENB, RY, TD) mapped
+       to their .TO listing when the bare form is not itself covered —
+       so a covered US symbol always wins over a .TO guess. */
+    function canonicalTicker(raw){
+      var q = String(raw || "").trim().toUpperCase().replace(/^\$+/, "").replace(/\s+/g, " ");
+      if(!q) return q;
+      if(DROPPED[q] || USCORED[q] || UUNSCORED[q]) return q;
+      if(COMPANY_ALIASES[q]) return COMPANY_ALIASES[q];
+      var cq = resolveCompany(q);
+      if(cq) return cq;
+      if(q.slice(-3) !== ".TO" && (USCORED[q + ".TO"] || UUNSCORED[q + ".TO"] || DROPPED[q + ".TO"])) return q + ".TO";
+      return q;
+    }
     function resolveCompany(q){ if(COMPANY_ALIASES[q]) return COMPANY_ALIASES[q]; var ks=Object.keys(COMPANY_ALIASES).filter(function(k){return k.indexOf(q)>-1;}); return ks.length===1?COMPANY_ALIASES[ks[0]]:null; }
     /* GoatCounter lookup event: counts that a lookup happened only.
        No ticker, no query, no identity is sent. */
@@ -1335,14 +1381,14 @@
       },100);
     }
     function doLookup(){
-      var q = document.getElementById("lookupInput").value.trim().toUpperCase().replace("$","");
+      var q = canonicalTicker(document.getElementById("lookupInput").value);
       if(!q){
         document.getElementById("lookupResult").innerHTML =
           '<div class="lookup-card"><div class="demo-signal">Type a ticker above — then hit Score it.</div>' +
           '<div class="demo-popup-footer">Powered by Vett · Not financial advice</div></div>';
         return;
       }
-      if(!USCORED[q]&&!UUNSCORED[q]){var cq=resolveCompany(q); if(cq) q=cq;} document.getElementById("lookupResult").innerHTML = lookupCardHTML(q, resolveTicker(q));
+      document.getElementById("lookupResult").innerHTML = lookupCardHTML(q, resolveTicker(q));
       vettCountLookup();
     }
     document.getElementById("lookupBtn").addEventListener("click", doLookup);
@@ -1380,7 +1426,10 @@
     function obRowHTML(sym, removable){
       var d = resolveTicker(sym);
       var meta = "", right = "";
-      if(d.unscored){
+      if(d.dropped){
+        meta = "No longer covered — last verdict " + d.band + " (" + d.score + "/100) on " + plainDate(d.verdictDate) + ", stays in the logged record.";
+        right = '<div class="ob-score" style="color:#94a3b8">—<span class="band">No longer covered</span></div>';
+      } else if(d.unscored){
         meta = "Not scored today — " + escHtml(d.reason) + (d.price ? " · latest price $" + d.price.toFixed(2) + (d.priceDate ? " · " + escHtml(d.priceDate) : "") : "");
         right = '<div class="ob-score" style="color:#94a3b8">—<span class="band">Not scored</span></div>';
       } else if(d.unknown){
@@ -1501,7 +1550,7 @@
         '<button class="ob-skip" id="obSkip">Skip — just show me the scores</button></div>';
       var inp = document.getElementById("obInput"), sug = document.getElementById("obSuggest");
       function addPick(raw){
-        var t = String(raw || "").trim().toUpperCase().replace("$", "");
+        var t = canonicalTicker(raw);
         if(!t || obPicks.indexOf(t) !== -1 || obPicks.length >= 10) return;
         if(t.slice(-3) === ".LG") return;   /* Vett is North America only */
         obPicks.push(t); renderOnboard();
@@ -1572,7 +1621,7 @@
        extension card is frozen; nothing here touches it. */
     function tpEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
     function renderTickerPage(sym){
-      sym = String(sym || "").toUpperCase();
+      sym = canonicalTicker(sym);
       var scored = USCORED[sym], un = UUNSCORED[sym];
       var d = resolveTicker(sym);
       var sector = (scored && scored.sector) || (un && un.sector) || "";
@@ -1591,16 +1640,20 @@
         h += '</div><div class="tp-bar"><i style="width:' + d.score + '%;background:' + color + '"></i></div>';
         if(scored && scored.caution){ h += '<p class="tp-caution" style="color:#f59e0b;font-weight:700">\u26a0 ' + tpEsc(scored.caution) + '</p>' +
           '<div class="tp-note">' + (window.__vettScored ? ("Caution flag on " + window.__vettCaution + " of " + window.__vettScored + " names today. ") : "") + 'A flag means read the reason before the score.</div>'; }
-        h += '<div class="tp-regime">' + tpEsc(d.signal || "") + (d.regime ? ' · Market backdrop: <strong>' + tpEsc(d.regime) + '</strong>' : "") + '</div>';
+        h += '<div class="tp-meta">' + tpEsc(d.signal || "") + '</div>';
       } else if(d.unscored){
         h += '<div class="tp-answer"><div><div class="tp-score" style="font-size:44px">' + (d.factsOnly ? "Facts only" : "No score") + '</div>' +
              '<div class="tp-band" style="color:#94a3b8">' + (d.factsOnly ? "ETF: no score and no verdict by design" : tpEsc(d.reason)) + '</div></div>';
         if(price) h += '<div><div class="tp-price">$' + price.toFixed(2) + '</div><div class="tp-plabel">latest price' + (priceDate ? " · " + tpEsc(priceDate) : "") + '</div></div>';
-        h += '</div><div class="tp-regime">' + (d.factsOnly ? 'Price and facts only. Vett never invents a number.' : 'Not scored in the latest published set.') + '</div>';
+        h += '</div><div class="tp-meta">' + (d.factsOnly ? 'Price and facts only. Vett never invents a number.' : 'Not scored in the latest published set.') + '</div>';
+      } else if(d.dropped){
+        h += '<div class="tp-answer"><div><div class="tp-score" style="font-size:44px">No longer covered</div>' +
+             '<div class="tp-band" style="color:#94a3b8">Last verdict ' + d.band + ' (' + d.score + '/100), set ' + plainDate(d.verdictDate) + '</div>' +
+             '<div class="tp-note">That verdict stays in the logged record and will be graded like every other. <a href="ticker/' + tpEsc(sym) + '/" style="color:#7dd3fc">Full page</a></div></div></div>';
       } else {
         h += '<div class="tp-answer"><div><div class="tp-score" style="font-size:44px">Not in the published scores</div></div></div>';
         var sug = closestMatch(sym);
-        h += '<div class="tp-regime">' + (sug ? 'Did you mean <span class="open-page" style="margin:0" onclick="location.hash=\'#/ticker/' + sug + '\'">$' + sug + '</span>? ' : "") +
+        h += '<div class="tp-meta">' + (sug ? 'Did you mean <span class="open-page" style="margin:0" onclick="location.hash=\'#/ticker/' + sug + '\'">$' + sug + '</span>? ' : "") +
              'Search above for a covered name — or add the free extension and covered tickers on the pages you read get scored live.</div>';
       }
       /* 01 peers */
@@ -1625,7 +1678,7 @@
       h += '<div class="tp-ext"><div class="a">Vett, where you read</div>' +
            '<div class="b">The free Chrome extension scores covered tickers on financial pages. Hover a name, see its score, click through to a page like this one.</div>' +
            '<div style="margin-top:14px"><a class="btn-primary" href="#demo" onclick="location.hash=\'#/\';return false;">See it working</a></div></div>';
-      h += '<div class="tp-note" style="margin-top:18px">Scores and method only — no buy, sell or hold calls. <a href="https://tolulop3.github.io/investos/" target="_blank" rel="noopener" style="color:#7dd3fc">The method</a> · <a href="record/" style="color:#7dd3fc">The record</a></div>';
+      h += '<div class="tp-note" style="margin-top:18px">Scores and method only — no buy, sell or hold calls. <a href="methodology/" style="color:#7dd3fc">The method</a> · <a href="record/" style="color:#7dd3fc">The record</a></div>';
       document.getElementById("tickerPage").innerHTML = h;
       document.body.classList.add("on-ticker");
       window.scrollTo(0,0);
