@@ -1367,7 +1367,7 @@
       if(!q) return q;
       var ex = q.match(/^([A-Z]{2,6}):(.+)$/);
       if(ex){
-        if(ex[1] !== "TSX" || ex[2].slice(-3) === ".TO") return ex[2];
+        if((ex[1] !== "TSX" && ex[1] !== "TSE") || ex[2].slice(-3) === ".TO") return ex[2];
         return ex[2] + ".TO";
       }
       if(DROPPED[q] || USCORED[q] || UUNSCORED[q]) return q;
