@@ -12,17 +12,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vett" />
   <meta property="og:title" content="Vett — Stock Score Hover" />
-  <meta property="og:description" content="A free 0-100 score beside stock tickers, on the pages where you already read about stocks. Daily, dated, graded in public. No account, no data collected." />
+  <meta property="og:description" content="A free 0-100 score beside stock tickers, on the pages where you already read about stocks. Dated verdicts, logged in public; none graded yet. No account; cookieless counter only." />
   <meta property="og:url" content="https://tolulop3.github.io/vett-site/" />
   <meta property="og:image" content="https://tolulop3.github.io/vett-site/assets/vett_og_2026-12-16.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Vett — Stock Score Hover" />
-  <meta name="twitter:description" content="A free 0-100 score beside stock tickers. Daily, dated, graded in public — losers included." />
+  <meta name="twitter:description" content="A free 0-100 score beside stock tickers. Dated verdicts, logged in public; none graded yet." />
   <meta name="twitter:image" content="https://tolulop3.github.io/vett-site/assets/vett_og_2026-12-16.png" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vett — Stock Score Hover","applicationCategory":"FinanceApplication","operatingSystem":"Chrome","url":"https://tolulop3.github.io/vett-site/","description":"Free Chrome extension that puts a daily 0-100 score beside stock tickers (US + TSX). Scores are dated, the method is published, and every score is graded in public afterwards. No buy, sell or hold calls.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}]}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vett — Stock Score Hover","applicationCategory":"FinanceApplication","operatingSystem":"Chrome","url":"https://tolulop3.github.io/vett-site/","description":"Free Chrome extension that puts a dated 0-100 score beside stock tickers (US + TSX). Scores are dated, the method is published, and every verdict is logged with its date; none has reached grading yet. No buy, sell or hold calls."}
   </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -751,7 +751,7 @@
         </a>
         <a class="btn-secondary" href="#lookup">Look up a ticker</a>
       </div>
-      <div class="cta-note">Chrome Web Store listing on its way, not yet installable — <a href="#lookup" style="color:#7dd3fc">look up a ticker</a> or <a href="#demo" style="color:#7dd3fc">see it working below</a>.</div>
+      <div class="cta-note">Chrome Web Store listing is not live yet, so the extension is not yet installable — <a href="#lookup" style="color:#7dd3fc">look up a ticker</a> or <a href="#demo" style="color:#7dd3fc">see it working below</a>.</div>
     </section>
 
 
@@ -777,7 +777,7 @@
 
     <!-- DEMO -->
     <div class="demo-wrap" id="demo">
-      <div class="demo-label">What you'll see on any financial page</div>
+      <div class="demo-label">What you'll see for covered tickers on finance pages</div>
       <div class="demo-browser">
         <div class="demo-browser-bar">
           <div class="dot dot-red"></div>
@@ -813,7 +813,7 @@
               <div class="demo-bar-fill" id="vcBar"></div>
             </div>
             <div class="demo-signal" id="vcCaution" style="color:#f59e0b;font-weight:700;display:none"></div>
-            <div class="demo-signal" id="vcSignal">Momentum + volume confirm trend</div>
+            <div class="demo-signal" id="vcSignal">Research priority, not a forecast</div>
             <div class="demo-popup-footer">
               Powered by Vett · Not financial advice
             </div>
@@ -830,7 +830,7 @@
         <h2 class="ext-title">Vett, where you read.</h2>
         <p class="ext-body">The free Chrome extension scores covered tickers on financial pages. Hover a name, see its score, right there. No tab-switching. No spreadsheet.</p>
         <a class="btn-primary ext-cta" href="#lookup">Look up a ticker</a>
-        <div class="ext-note">Chrome Web Store listing on its way, not yet installable.</div>
+        <div class="ext-note">Chrome Web Store listing is not live yet, so the extension is not yet installable.</div>
       </div>
       <div class="ext-shot"><img src="assets/vett-hover-card.jpg" width="1120" height="700" loading="lazy" decoding="async" alt="The Vett extension showing a score card over a financial page"></div>
     </section>
@@ -844,7 +844,7 @@
       <p>Vett is free for now.</p>
       
       <p>The method is published, in plain words: <a href="methodology/">the method</a>.</p>
-      <p>Every score Vett gives is logged, and graded in public afterwards — losers included: <a href="record/">the record</a>.</p>
+      <p>Every Vett verdict is logged with its date and score. None has reached its grading date yet, so no Vett win rate is claimed: <a href="record/">the record</a>.</p>
     </section>
 
     <!-- STATS -->
@@ -854,8 +854,8 @@
         <div class="stat-label">Earlier research picks held to their full term, then graded (not Vett verdicts; Vett's own record since 23 Dec 2026 is still building)<br><span style="font-size:12px">Each pick counts only after its full holding period ends. <span id="briefDate">Brief dated December 30, 2026.</span></span></div>
       </div>
       <div class="stat">
-        <div class="stat-num">Daily</div>
-        <div class="stat-label">Score refresh cadence</div>
+        <div class="stat-num">After close</div>
+        <div class="stat-label">When verdicts are set</div>
       </div>
       <div class="stat">
         <div class="stat-num">0-100</div>
@@ -877,8 +877,8 @@
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
-            <h3>Browse any financial page</h3>
-            <p>Vett detects tickers on Yahoo Finance, Google Finance, Reddit, X/Twitter, on finance pages automatically.</p>
+            <h3>Browse finance pages</h3>
+            <p>Once installed, Vett detects covered tickers on pages such as Yahoo Finance, Google Finance, Reddit and X.</p>
           </div>
         </div>
         <div class="step">
@@ -892,7 +892,7 @@
           <div class="step-num">4</div>
           <div class="step-body">
             <h3>Verdicts update after the close</h3>
-            <p>The underlying engine runs daily and Vett pulls the latest brief automatically — verdicts come from the last market close and are dated on the card.</p>
+            <p>Verdicts are set once after the market close and dated on the card; they do not change intraday.</p>
           </div>
         </div>
       </div>
@@ -948,8 +948,8 @@
     function plainSector(x){ return SECTOR_PLAIN[x] || x || ""; }
     var BRIEF_URL = "latest_brief.json";
     var SAMPLE = {
-      NVDA: { score: 82, band: "Watch", signal: "Sample card — hover a covered ticker for its live score" },
-      AMD:  { score: 47, band: "Pass",        signal: "Sample card — hover a covered ticker for its live score" }
+      NVDA: { score: 82, band: "Watch", signal: "Sample card — hover a covered ticker for its dated verdict" },
+      AMD:  { score: 47, band: "Pass",        signal: "Sample card — hover a covered ticker for its dated verdict" }
     };
     var BAND_COLORS = { "Investigate": "#16a34a", "Watch": "#d97706", "Pass": "#dc2626" };
     var BRIEF = null;           /* null = brief unreachable → labelled sample fallback */
@@ -1153,7 +1153,7 @@
       }).join("");
       wireTickers();
       var url = document.getElementById("demoUrl");
-      if(url) url.textContent = "Today's headlines — from the daily brief";
+      if(url) url.textContent = "Headlines from the latest brief";
       lastTicker = found[0].hits[0]; lastEl = null;
       card.style.left = ""; card.style.top = ""; card.style.right = "";
       return true;
@@ -1433,7 +1433,7 @@
         meta = "Not scored today — " + escHtml(d.reason) + (d.price ? " · latest price $" + d.price.toFixed(2) + (d.priceDate ? " · " + escHtml(d.priceDate) : "") : "");
         right = '<div class="ob-score" style="color:#94a3b8">—<span class="band">Not scored</span></div>';
       } else if(d.unknown){
-        meta = "Not in the latest published scores yet — scores refresh daily.";
+        meta = "Not in the latest published scores yet — verdicts update after the market close.";
         right = '<div class="ob-score" style="color:#94a3b8">—<span class="band">No score yet</span></div>';
       } else if(d.unreachable){
         meta = DATA_FAILED ? "The latest scores could not be reached — no number shown. Vett never invents one."
@@ -1484,7 +1484,7 @@
         panel.innerHTML =
           '<div class="ob-label">' + escHtml(saved.name || "My list") + '</div>' +
           '<div class="ob-sub">' + (obDateLine() ? escHtml(obDateLine()) + ". " : "") +
-          'Saved on this device, no account. Scores refresh daily.</div>' +
+          'Saved on this device, no account. Verdicts update after the market close.</div>' +
           saved.tickers.map(function(t){ return obRowHTML(t, false); }).join("") +
           '<div class="ob-actions"><button class="wl-btn" id="obEdit">Edit list</button>' +
           '<button class="ob-skip" id="obRemoveList">Remove list</button></div>';
