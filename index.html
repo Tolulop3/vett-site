@@ -234,7 +234,7 @@
     @media (max-width: 760px) {
       .demo-text, .demo-prompt { max-width: none; }
       .demo-content { min-height: 0; }
-      .demo-popup {
+      .demo-content .demo-popup {
         position: relative;
         top: auto !important; left: auto !important; right: auto !important;
         width: min(240px, 100%);
@@ -1351,23 +1351,33 @@
       "ENBRIDGE": "ENB.TO", "ROYAL BANK": "RY.TO", "RBC": "RY.TO",
       "TD BANK": "TD.TO", "TORONTO DOMINION": "TD.TO", "SCOTIABANK": "BNS.TO",
       "GREAT-WEST LIFECO": "GWO.TO", "GREAT WEST LIFECO": "GWO.TO",
-      "QUALCOMM": "QCOM", "TENET HEALTHCARE": "THC"
+      "QUALCOMM": "QCOM", "TENET HEALTHCARE": "THC",
+      "TELUS": "T.TO", "BARRICK": "ABX.TO", "BARRICK GOLD": "ABX.TO",
+      "FIRST QUANTUM": "FM.TO", "FIRST QUANTUM MINERALS": "FM.TO", "IA FINANCIAL": "IAG.TO",
+      "CAMECO": "CCO.TO", "PEMBINA": "PPL.TO", "MAGNA": "MG.TO", "LOBLAW": "L.TO",
+      "HYDRO ONE": "H.TO", "CN RAIL": "CNR.TO", "CANADIAN NATIONAL": "CNR.TO"
     });
     /* One canonical form for every search surface: $ prefix stripped,
        company names resolved, bare Canadian symbols (ENB, RY, TD) mapped
        to their .TO listing when the bare form is not itself covered —
        so a covered US symbol always wins over a .TO guess. */
+    var CAN_TICKERS = ["BB","AEM","BAM","BN","BMO","BNS","CM","CNQ","CP","CVE","ENB","FFH","MFC","NTR","RY","SLF","TD","TRP","WPM","SU","AGI","DSG","AQN","ATD","BCE","CLS","CSU","DOL","EMA","FM","FTS","GFL","KXS","LSPD","LUN","MRU","OTEX","POW","STN","TIH","WSP"];
     function canonicalTicker(raw){
       var q = String(raw || "").trim().toUpperCase().replace(/^\$+/, "").replace(/\s+/g, " ");
       if(!q) return q;
+      var ex = q.match(/^([A-Z]{2,6}):(.+)$/);
+      if(ex){
+        if(ex[1] !== "TSX" || ex[2].slice(-3) === ".TO") return ex[2];
+        return ex[2] + ".TO";
+      }
       if(DROPPED[q] || USCORED[q] || UUNSCORED[q]) return q;
       if(COMPANY_ALIASES[q]) return COMPANY_ALIASES[q];
       var cq = resolveCompany(q);
       if(cq) return cq;
-      if(q.slice(-3) !== ".TO" && (USCORED[q + ".TO"] || UUNSCORED[q + ".TO"] || DROPPED[q + ".TO"])) return q + ".TO";
+      if(CAN_TICKERS.indexOf(q) > -1 && (USCORED[q + ".TO"] || UUNSCORED[q + ".TO"] || DROPPED[q + ".TO"])) return q + ".TO";
       return q;
     }
-    function resolveCompany(q){ if(COMPANY_ALIASES[q]) return COMPANY_ALIASES[q]; var ks=Object.keys(COMPANY_ALIASES).filter(function(k){return k.indexOf(q)>-1;}); return ks.length===1?COMPANY_ALIASES[ks[0]]:null; }
+    function resolveCompany(q){ if(COMPANY_ALIASES[q]) return COMPANY_ALIASES[q]; if(q.length<5) return null; var ks=Object.keys(COMPANY_ALIASES).filter(function(k){return k.indexOf(q)>-1;}); return ks.length===1?COMPANY_ALIASES[ks[0]]:null; }
     /* GoatCounter lookup event: counts that a lookup happened only.
        No ticker, no query, no identity is sent. */
     function vettCountLookup(){
