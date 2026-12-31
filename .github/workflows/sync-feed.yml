@@ -13,9 +13,10 @@ jobs:
       - run: |
           curl -fsSL https://tolulop3.github.io/investos/universe_na.json -o universe_na.json
           curl -fsSL https://tolulop3.github.io/investos/latest_brief.json -o latest_brief.json
-          python3 -c "import json; u=json.load(open('universe_na.json')); b=json.load(open('latest_brief.json')); assert u.get('names'), 'universe names empty'; assert 'true_horizon' in json.dumps(b), 'brief true_horizon missing'"
+          curl -fsSL https://tolulop3.github.io/investos/verdict_log.jsonl -o verdict_log.jsonl
+          python3 scripts/sync_rebuild.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add universe_na.json latest_brief.json
-          git diff --cached --quiet || git commit -m "Sync score feed"
+          git add universe_na.json latest_brief.json verdict_log.jsonl record/index.html ticker
+          git diff --cached --quiet || git commit -m "Sync score feed + rebuild record/tickers"
           git push
