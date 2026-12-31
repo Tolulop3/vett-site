@@ -1,5 +1,6 @@
 name: publish-vett
 on:
+  workflow_dispatch:
   push:
     paths: ['vett_publish_2026-12-30o.zip']
 permissions:
@@ -11,34 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           unzip -o vett_publish_2026-12-30o.zip
-          rm -f vett_publish_2026-12-30o.zip .github/workflows/publish-vett.yml concepts.html
+          rm -f vett_publish_2026-12-30o.zip vett_publish_2026-12-30n.zip .github/workflows/publish-vett.yml concepts.html
+          git checkout -- .github/workflows/sync-feed.yml
           curl -fsSL https://tolulop3.github.io/investos/universe_na.json -o universe_na.json
           curl -fsSL https://tolulop3.github.io/investos/latest_brief.json -o latest_brief.json
-          python3 -c "import json; u=json.load(open('universe_na.json')); b=json.load(open('latest_brief.json')); assert u.get('names'), 'universe names empty'; assert 'true_horizon' in json.dumps(b), 'brief true_horizon missing'; print('feed mirror ok:', len(u['names']), 'names, generated', u.get('generated_at'))"
-          mkdir -p .github/workflows
-          cat > .github/workflows/sync-feed.yml <<'EOF'
-          name: sync-feed
-          on:
-            schedule:
-              - cron: '17 */6 * * *'
-            workflow_dispatch:
-          permissions:
-            contents: write
-          jobs:
-            sync:
-              runs-on: ubuntu-latest
-              steps:
-                - uses: actions/checkout@v4
-                - run: |
-                    curl -fsSL https://tolulop3.github.io/investos/universe_na.json -o universe_na.json
-                    curl -fsSL https://tolulop3.github.io/investos/latest_brief.json -o latest_brief.json
-                    python3 -c "import json; u=json.load(open('universe_na.json')); b=json.load(open('latest_brief.json')); assert u.get('names'), 'universe names empty'; assert 'true_horizon' in json.dumps(b), 'brief true_horizon missing'"
-                    git config user.name "github-actions[bot]"
-                    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-                    git add universe_na.json latest_brief.json
-                    git diff --cached --quiet || git commit -m "Sync score feed"
-                    git push
-          EOF
+          python3 -c "import json; u=json.load(open('universe_na.json')); b=json.load(open('latest_brief.json')); assert u.get('names'), 'universe names empty'; assert 'true_horizon' in json.dumps(b), 'brief true_horizon missing'"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
