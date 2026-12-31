@@ -1,0 +1,38 @@
+{
+  "rule": "20 trading days, entry close saved with verdict, excess vs SPY (US) / XIC.TO (TSX); Investigate correct if excess > 0, Pass correct if excess < 0; repeats collapsed to one episode; Watch never graded",
+  "log_rows": 970,
+  "episodes": 0,
+  "episodes_by_verdict": {},
+  "summary": {
+    "Investigate": {
+      "graded": 0,
+      "correct": 0,
+      "wrong": 0,
+      "flat": 0,
+      "correct_rate_pct": null,
+      "avg_excess_pct": null,
+      "avg_excess_net_cost_pct": null
+    },
+    "Pass": {
+      "graded": 0,
+      "correct": 0,
+      "wrong": 0,
+      "flat": 0,
+      "correct_rate_pct": null,
+      "avg_excess_pct": null,
+      "avg_excess_net_cost_pct": null
+    },
+    "all_graded": {
+      "graded": 0,
+      "correct": 0,
+      "wrong": 0,
+      "flat": 0,
+      "correct_rate_pct": null,
+      "avg_excess_pct": null,
+      "avg_excess_net_cost_pct": null
+    }
+  },
+  "pending": 0,
+  "graded_episodes": [],
+  "pending_episodes": []
+}

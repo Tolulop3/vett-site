@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuild record count + ticker static text from mirrored feed/log.
+"""Rebuild record count/grades + ticker static text from mirrored feed/log.
 Run by sync-feed workflow after curling universe_na.json, latest_brief.json,
-verdict_log.jsonl. Fail-closed: exits 1 if log/feed empty or a scored
-ticker page is missing, so a bad sync never commits stale-as-fresh."""
+verdict_log.jsonl, verdict_grades.json. Fail-closed: exits 1 if log/feed
+empty, grades file malformed, or a scored ticker page is missing, so a bad
+sync never commits stale-as-fresh."""
 import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def read(p):
@@ -20,12 +21,48 @@ scored = [n for n in names if n.get("verdict") and isinstance(n.get("verdict_sco
 today=[n for n in scored if n.get("scored_today")]
 caution = sum(1 for n in today if n.get("caution"))
 
+# --- grades: mirrored verdict_grades.json, wins and losses both, or none yet
+g = json.loads(read("verdict_grades.json"))
+summ = g.get("summary") or {}
+for k in ("Investigate", "Pass", "all_graded"):
+    assert isinstance(summ.get(k), dict), f"grades summary missing {k}"
+    for f in ("graded", "correct", "wrong", "flat"):
+        assert isinstance(summ[k].get(f), int), f"grades {k}.{f} not int"
+a, inv, pas = summ["all_graded"], summ["Investigate"], summ["Pass"]
+assert a["graded"] == a["correct"] + a["wrong"] + a["flat"], "grades do not add up"
+assert a["graded"] == inv["graded"] + pas["graded"], "band grades do not add up"
+graded = a["graded"]
+if not graded:
+    grades_html = ("<p>None has reached its grading date yet, so 0 are graded "
+                   "and there is no win rate to claim. When the first grades "
+                   "land in late January 2027, wins and losses will both be "
+                   "shown, labelled correct and wrong.</p>")
+else:
+    def row(k, v): return f'<div class="stat"><span>{k}</span><strong>{v}</strong></div>'
+    grades_html = (row("Verdicts graded so far", graded)
+                   + row("Wins (correct)", a["correct"])
+                   + row("Losses (wrong)", a["wrong"])
+                   + (row("Flat (neither)", a["flat"]) if a["flat"] else "")
+                   + row("Correct rate", f'{a["correct_rate_pct"]}%')
+                   + row("Investigate: wins / losses",
+                         f'{inv["correct"]} / {inv["wrong"]} of {inv["graded"]} graded')
+                   + row("Pass: wins / losses",
+                         f'{pas["correct"]} / {pas["wrong"]} of {pas["graded"]} graded'))
+
 # --- record page: numbers between markers, brief date = latest verdict date
 rec = read("record/index.html")
 rec2, n1 = re.subn(r"(<!--VC-->)[\d,]+(<!--/VC-->)", r"\g<1>%s\g<2>" % f"{count:,}", rec)
 rec2, n2 = re.subn(r"(<!--VT-->)[\d,]+(<!--/VT-->)", r"\g<1>%s\g<2>" % f"{tickers:,}", rec2)
-assert n1 == n2 == 1, f"record markers missing {n1} {n2}"
+rec2, n3 = re.subn(r"(<!--GRADES-->).*?(<!--/GRADES-->)",
+                   lambda m: m.group(1) + grades_html + m.group(2), rec2, flags=re.S)
+assert n1 == n2 == n3 == 1, f"record markers missing {n1} {n2} {n3}"
 if rec2 != rec: write("record/index.html", rec2)
+
+# --- homepage meta must not keep saying none graded once grades exist
+if graded:
+    home = read("index.html")
+    home2 = home.replace("none graded yet", f"{graded} graded so far")
+    if home2 != home: write("index.html", home2)
 
 # --- ticker pages: static/meta text so crawlers + no-JS see current verdict
 COLORS = {"Investigate": "#16a34a", "Watch": "#d97706", "Pass": "#dc2626"}
@@ -36,7 +73,8 @@ for n in scored:
         print("MISSING ticker page", t); sys.exit(1)
     s = orig = read(p)
     vs, vd, vdate = n["verdict_score"], n["verdict"], n.get("verdict_date") or ""
-    desc = f"Vett verdict for ${t}: {vs:g}/100 ({vd}), dated {vdate}. Verdict logged with its date; none graded yet."
+    gnote = f"{graded} graded so far" if graded else "none graded yet"
+    desc = f"Vett verdict for ${t}: {vs:g}/100 ({vd}), dated {vdate}. Verdict logged with its date; {gnote}."
     s = re.sub(r'(<meta name="description" content=")[^"]*(")', r"\g<1>" + desc + r"\g<2>", s)
     s = re.sub(r'(<meta property="og:description" content=")[^"]*(")', r"\g<1>" + desc + r"\g<2>", s)
     s = re.sub(r'(<div class="score">)[\d.]+(<small>)', r"\g<1>%g\g<2>" % vs, s)
@@ -65,5 +103,6 @@ for n in names:
         s=re.sub(r'Price dated \d{4}-\d{2}-\d{2}', "Price dated "+n["price_date"], s)
         s=re.sub(r'(<div class="plabel">[^<]*?)\d{4}-\d{2}-\d{2}', r"\g<1>"+n["price_date"], s)
     if s!=orig: write(p,s); updated+=1
-print(f"record {count} verdicts/{tickers} tickers latest {latest}; "
+print(f"record {count} verdicts/{tickers} tickers latest {latest} graded {graded} "
+      f"wins {a['correct']} losses {a['wrong']}; "
       f"scored {len(scored)} caution {caution}; ticker pages updated {updated} unchanged {skipped}")
