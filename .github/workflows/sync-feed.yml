@@ -14,9 +14,10 @@ jobs:
           curl -fsSL https://tolulop3.github.io/investos/universe_na.json -o universe_na.json
           curl -fsSL https://tolulop3.github.io/investos/latest_brief.json -o latest_brief.json
           curl -fsSL https://tolulop3.github.io/investos/verdict_log.jsonl -o verdict_log.jsonl
+          curl -fsSL https://tolulop3.github.io/investos/verdict_grades.json -o verdict_grades.json.tmp && mv verdict_grades.json.tmp verdict_grades.json || echo "no grades file upstream yet, keeping mirrored copy"
           python3 scripts/sync_rebuild.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add universe_na.json latest_brief.json verdict_log.jsonl record/index.html ticker
+          git add universe_na.json latest_brief.json verdict_log.jsonl verdict_grades.json record/index.html index.html ticker
           git diff --cached --quiet || git commit -m "Sync score feed + rebuild record/tickers"
           git push
