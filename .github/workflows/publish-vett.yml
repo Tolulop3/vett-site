@@ -2,6 +2,7 @@ name: publish-vett
 on:
   push:
     paths: ['vett_publish_2026-12-30p.zip']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
